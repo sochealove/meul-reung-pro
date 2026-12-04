@@ -618,3 +618,10 @@ button[aria-label="Close"] {
   line-height: 1 !important;
   border-radius: 8px !important;
 }
+/* លាក់ Subtitle និង Description ក្នុង Player Modal តែលើទូរស័ព្ទ (កុំព្យូទ័រឃើញធម្មតា) */
+@media (max-width: 639px) {
+  #player-modal #player-subtitle,
+  #player-modal #player-movie-desc {
+    display: none !important;
+  }
+}
