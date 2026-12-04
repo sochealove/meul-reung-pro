@@ -625,3 +625,134 @@ button[aria-label="Close"] {
     display: none !important;
   }
 }
+/* =========================================================
+   កូដ CSS ពេញលេញសម្រាប់ #player-modal (Mobile + Desktop)
+   ========================================================= */
+
+/* ១. រៀប Layout ផ្នែកខាងលើនៃ #player-modal ឲ្យស្អាតទាំង Mobile និង Desktop */
+#player-modal .poster-glint .flex.flex-col.sm\:flex-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+#player-modal .poster-glint .flex.flex-col.sm\:flex-row > div:first-child {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+
+/* ២. ពង្រីក Poster (#player-top-poster) 16:9 និងសម្អាត Badge/Overlay */
+#player-modal div:has(> #player-top-poster) {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  flex-shrink: 1 !important;
+  overflow: hidden !important;
+}
+
+#player-top-poster {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+  display: block !important;
+}
+
+#player-modal div:has(> #player-top-poster) > span,
+#player-modal div:has(> #player-top-poster) > div:not(#player-top-poster),
+#player-modal span:has([data-lucide="image"]),
+#player-modal .rounded-full.bg-violet-600\/35,
+#player-modal .poster-glint::before,
+#player-modal .poster-glint::after {
+  display: none !important;
+}
+
+/* ៣. លាក់ Subtitle និង Description តែលើទូរស័ព្ទ (លើកុំព្យូទ័រឃើញធម្មតា) */
+@media (max-width: 639px) {
+  #player-modal #player-subtitle,
+  #player-modal #player-movie-desc {
+    display: none !important;
+  }
+}
+
+@media (min-width: 640px) {
+  #player-modal #player-subtitle,
+  #player-modal #player-movie-desc {
+    display: block !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ៤. ដាក់ Like, ឲ្យបេះដូង, និង Share ទន្ទឹមគ្នាទាំង ៣ ក្នុងជួរតែមួយ និងតូចស្អាត */
+#player-modal .flex.flex-wrap.items-center.gap-2,
+#player-modal .flex.flex-wrap.items-center.gap-2.sm\:gap-3,
+#player-modal .flex.items-center.flex-wrap:has(button) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+}
+
+#player-modal .flex.flex-wrap.items-center.gap-2 > button,
+#player-modal .flex.flex-wrap.items-center.gap-2.sm\:gap-3 > button,
+#player-modal button[id*="like" i],
+#player-modal button[id*="heart" i],
+#player-modal button[id*="love" i],
+#player-modal button[id*="share" i] {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  gap: 5px !important;
+}
+
+#player-modal .flex.flex-wrap.items-center.gap-2 > button svg,
+#player-modal .flex.flex-wrap.items-center.gap-2 > button [data-lucide],
+#player-modal button[id*="like" i] svg,
+#player-modal button[id*="heart" i] svg,
+#player-modal button[id*="love" i] svg,
+#player-modal button[id*="share" i] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* ៥. បង្រួមប៊ូតុងចុចខ្វែង (✕) ក្នុង #player-modal ឲ្យតូច និងស្អាត */
+#player-modal button[aria-label*="Close" i],
+#player-modal button[title*="Close" i],
+#player-modal [id*="close-player" i],
+#player-modal [id*="close" i],
+#player-modal .close-btn,
+#player-modal .modal-close {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  font-size: 13px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 7px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#player-modal button[aria-label*="Close" i] svg,
+#player-modal button[title*="Close" i] svg,
+#player-modal [id*="close" i] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
