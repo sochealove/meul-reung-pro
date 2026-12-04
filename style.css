@@ -580,3 +580,41 @@ button[aria-label="Close"] {
   line-height: 1 !important;
   border-radius: 6px !important;
 }
+/* ១. ពង្រីកប្រអប់ Poster និងរូប #player-top-poster ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
+#player-modal div:has(> #player-top-poster) {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  flex-shrink: 1 !important;
+}
+
+#player-top-poster {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+}
+
+/* ២. លាក់ Badge «POSTER រឿងពេញលេញ» ក្នុង #player-modal */
+#player-modal span:has([data-lucide="image"]),
+#player-modal .rounded-full.bg-violet-600\/35 {
+  display: none !important;
+}
+
+/* ៣. បង្រួមប៊ូតុងចុចខ្វែង (✕) ក្នុង #player-modal ឲ្យតូចល្មម */
+#player-modal button[aria-label*="Close" i],
+#player-modal button[title*="Close" i],
+#player-modal [class*="close"] {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+}
