@@ -789,3 +789,26 @@ button[aria-label="Close"] {
     line-height: 1.4 !important;
   }
 }
+/* បង្រួម Poster (#player-top-poster) លើកុំព្យូទ័រឲ្យតូចជាងមុនបន្តិច (280px) */
+@media (min-width: 640px) {
+  #player-modal .poster-glint div:has(> #player-top-poster),
+  #player-modal div:has(> #player-top-poster) {
+    width: 280px !important;
+    max-width: 280px !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    flex: 0 0 auto !important;
+    overflow: hidden !important;
+    border-radius: 10px !important;
+  }
+
+  #player-modal #player-top-poster {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+}
