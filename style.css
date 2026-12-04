@@ -2,7 +2,16 @@ body {
   font-family: 'Kantumruy Pro', sans-serif;
   background-color: #0b0b0f;
   color: #f4f4f5;
+  line-height: 1.65;
   overflow-x: hidden;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font-family: 'Kantumruy Pro', sans-serif;
 }
 
 ::-webkit-scrollbar {
@@ -34,7 +43,7 @@ body {
 }
 
 .glass-nav {
-  background: rgba(11, 11, 15, 0.92);
+  background: rgba(11, 11, 15, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -46,7 +55,7 @@ body {
 }
 
 .group:hover .nav-brand-icon {
-  transform: scale(1.1) rotate(-4deg);
+  transform: scale(1.08) rotate(-4deg);
   box-shadow: 0 10px 24px -4px rgba(139, 92, 246, 0.55);
 }
 
@@ -80,6 +89,8 @@ body {
 }
 
 .nav-pill-motion {
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -129,19 +140,19 @@ body {
 .movie-card {
   border-radius: 0px !important;
   width: 100%;
-  height: 175px;
+  height: 185px;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease;
 }
 
 @media (min-width: 640px) {
   .movie-card {
-    height: 205px;
+    height: 210px;
   }
 }
 
 @media (min-width: 1024px) {
   .movie-card {
-    height: 225px;
+    height: 230px;
   }
 }
 
@@ -163,6 +174,7 @@ body {
 .btn-shimmer {
   position: relative;
   overflow: hidden;
+  white-space: nowrap;
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -189,6 +201,22 @@ body {
 
 .btn-shimmer:active {
   transform: scale(0.98);
+}
+
+/* Mobile fine-tuning so buttons & Khmer text never crowd or wrap awkwardly */
+@media (max-width: 639px) {
+  .glass-nav .nav-pill-motion,
+  .glass-nav .btn-shimmer {
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+    font-size: 11px !important;
+  }
+
+  .filter-pill {
+    white-space: nowrap;
+  }
 }
 
 @keyframes modalPop {
@@ -248,6 +276,7 @@ body {
 }
 
 .reaction-btn {
+  white-space: nowrap;
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -336,6 +365,7 @@ body {
 }
 
 .ep-btn-motion {
+  white-space: nowrap;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
