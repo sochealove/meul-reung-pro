@@ -854,3 +854,24 @@ button[aria-label="Close"] {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+/* ដាក់អក្សរចំណងជើង ព័ត៌មានរឿង និងប៊ូតុង ✕ ឲ្យនៅកណ្ដាលជួរ */
+#player-modal .poster-glint [class*="text-left"],
+#player-modal .poster-glint .space-y-2,
+#player-modal #player-title,
+#player-modal #player-subtitle,
+#player-modal #player-movie-desc {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+}
+
+/* ដាក់ប៊ូតុង ✕ ឲ្យនៅកណ្ដាលក្រោមអក្សរ */
+#player-modal .poster-glint button[aria-label*="Close" i],
+#player-modal .poster-glint button[title*="Close" i],
+#player-modal .poster-glint [id*="close" i],
+#player-modal .poster-glint .close-btn,
+#player-modal .poster-glint .modal-close {
+  display: flex !important;
+  margin: 10px auto 0 auto !important;
+}
