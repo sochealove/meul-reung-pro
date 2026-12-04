@@ -494,3 +494,52 @@ button[aria-label="Close"] {
   line-height: 1 !important;
   border-radius: 6px !important;
 }
+/* =========================================================
+   កែ Modal លើទូរស័ព្ទ៖ ពង្រីក Poster, លាក់ Poster Badge, បង្រួមប៊ូតុង ✕
+   ========================================================= */
+
+/* ១. ពង្រីក Poster ក្នុង Modal ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
+.modal-content img[src*="ytimg"],
+.modal-content img[src*="youtube"],
+.modal-body img,
+.detail-box img,
+.movie-detail img,
+[class*="modal"] .poster img,
+[class*="modal"] img[alt*="poster" i] {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: 10px !important;
+}
+
+/* ២. លាក់ Badge / អក្សរ «POSTER រឿងពេញលេញ» */
+.modal-content .badge,
+.modal-content .tag,
+.modal-content .pill,
+.modal-content [class*="poster-label"],
+.modal-content [class*="poster-badge"],
+.modal-content [class*="full-poster"] {
+  display: none !important;
+}
+
+/* ៣. បង្រួមប៊ូតុងចុចខ្វែង (✕) ឲ្យតូចល្មម */
+.modal-content .close,
+.modal-content .close-btn,
+.modal-content .modal-close,
+.modal-content button[title*="Close" i],
+.modal-content button[aria-label*="Close" i],
+.modal-content > button:first-child,
+.modal-header > button {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+}
