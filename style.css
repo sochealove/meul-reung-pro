@@ -812,3 +812,45 @@ button[aria-label="Close"] {
     display: block !important;
   }
 }
+/* ១. ពង្រីក Poster (#player-top-poster) ឲ្យធំជាងមុនបន្តិច និងស្អាត */
+#player-modal div:has(> #player-top-poster) {
+  width: 82% !important;
+  max-width: 440px !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+@media (min-width: 640px) {
+  #player-modal .poster-glint div:has(> #player-top-poster),
+  #player-modal div:has(> #player-top-poster) {
+    width: 380px !important;
+    max-width: 380px !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+#player-top-poster {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* ២. ដាក់អក្សរចំណងជើង និងព័ត៌មានរឿងក្នុង #player-modal ឲ្យនៅកណ្ដាល */
+#player-modal .poster-glint .min-w-0.space-y-2,
+#player-modal #player-title,
+#player-modal #player-subtitle,
+#player-modal #player-movie-desc {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
