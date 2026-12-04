@@ -31,20 +31,19 @@ function syncAdminQrUploadVisibility() {
 
 const DEFAULT_MOVIES = [
   {
-    id: 1001,
-    title: "កំពូលអ្នកប្រយុទ្ធទេវតា ៣ ពិភព",
-    genre: "វាយប្រហារ / ផ្សងព្រេង",
-    episodes: "1 ភាគ",
-    episodeCount: 1,
-    episodeUrls: [],
-    rating: "9.8",
-    price: 5.00,
-    category: "standard",
-    poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    videoType: "embed",
-    desc: "បង់លុយតែម្តង $5.00 ទទួលបានសិទ្ធិមើលគ្រប់ភាគដែលបានបង្ហោះ។"
-  },
+  id: 1005,
+  title: "រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់",
+  genre: "វាយប្រហារ / ផ្សងព្រេង / សម្រាយរឿង",
+  episodes: "1 ភាគចប់",
+  episodeCount: 1,
+  episodeUrls: [],
+  rating: "9.5",
+  price: 0,
+  category: "standard",
+  poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+  video: "https://www.youtube.com/embed/e0L1S6aP1vs",
+  desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់។"
+},
   {
     id: 1002,
     title: "ម្ចាស់ក្សត្រីភពផ្កាយ",
