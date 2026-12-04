@@ -191,7 +191,18 @@ function sanitizeMoviesList(list) {
 }
 
 const rawSavedMovies = JSON.parse(localStorage.getItem('pro_movies_v25') || localStorage.getItem('pro_movies_v24') || localStorage.getItem('pro_movies_v23') || 'null');
-let movies = sanitizeMoviesList(rawSavedMovies || DEFAULT_MOVIES);
+
+const mergedMovies = Array.isArray(rawSavedMovies)
+  ? [
+      ...DEFAULT_MOVIES.filter(def => !rawSavedMovies.some(saved => String(saved.id) === String(def.id))),
+      ...rawSavedMovies.map(saved => {
+        const latestDefault = DEFAULT_MOVIES.find(def => String(def.id) === String(saved.id));
+        return latestDefault ? { ...saved, ...latestDefault } : saved;
+      })
+    ]
+  : DEFAULT_MOVIES;
+
+let movies = sanitizeMoviesList(mergedMovies);
 
 let movieReactions = JSON.parse(localStorage.getItem('pro_movie_reactions_v1') || '{}');
 
