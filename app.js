@@ -31,19 +31,19 @@ function syncAdminQrUploadVisibility() {
 
 const DEFAULT_MOVIES = [
   {
-  id: 1005,
-  title: "រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់",
-  genre: "វាយប្រហារ / ផ្សងព្រេង / សម្រាយរឿង",
-  episodes: "1 ភាគចប់",
-  episodeCount: 1,
-  episodeUrls: [],
-  rating: "9.5",
-  price: 0,
-  category: "standard",
-  poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-  video: "https://www.youtube.com/embed/e0L1S6aP1vs",
-  desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់។"
-},
+    id: 1005,
+    title: "រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់",
+    genre: "វាយប្រហារ / ផ្សងព្រេង / សម្រាយរឿង",
+    episodes: "1 ភាគចប់",
+    episodeCount: 1,
+    episodeUrls: [],
+    rating: "9.5",
+    price: 0,
+    category: "standard",
+    poster: "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg",
+    video: "https://www.youtube.com/embed/e0L1S6aP1vs",
+    desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់។"
+  },
   {
     id: 1002,
     title: "ម្ចាស់ក្សត្រីភពផ្កាយ",
