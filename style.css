@@ -455,3 +455,42 @@ select {
     gap: 10px !important;
   }
 }
+
+/* ១. ពង្រីក Poster ក្នុង Player/Detail Box ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
+.detail-poster,
+.player-poster,
+.movie-detail-poster,
+.poster-box img,
+[class*="poster"] img {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border-radius: 10px;
+}
+
+/* ២. លាក់ផ្នែក «POSTER រឿងពេញលេញ» ដែលគូសខ្វែង */
+.poster-label,
+.poster-badge,
+.full-poster-label,
+[class*="poster-title"],
+[class*="poster-badge"] {
+  display: none !important;
+}
+
+/* ៣. ធ្វើឲ្យប៊ូតុងចុចខ្វែង (✕) មានទំហំតូចល្មម */
+.close-btn,
+.modal-close,
+.btn-close,
+[class*="close"] button,
+button[aria-label="Close"] {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 6px !important;
+}
