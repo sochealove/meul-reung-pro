@@ -17,16 +17,16 @@
   </div>
 
   <!-- NAVBAR (ALWAYS VISIBLE ON TOP) -->
-  <header class="glass-nav sticky top-0 z-[70]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-6">
-        <div class="flex items-center gap-3 cursor-pointer group" onclick="closePlayer(); switchView('home'); setFilter('all')">
-          <div class="nav-brand-icon w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30">
-            <i data-lucide="film" class="w-5 h-5 text-white"></i>
+ <header class="glass-nav sticky top-0 z-[70]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-4 lg:gap-6 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0" onclick="closePlayer(); switchView('home'); setFilter('all')">
+          <div class="nav-brand-icon w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30">
+            <i data-lucide="film" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
           </div>
           <div class="transition-transform duration-300 group-hover:translate-x-0.5">
-            <div class="text-lg font-extrabold tracking-tight text-white leading-none">មើលរឿង Pro</div>
-            <div class="text-[10px] font-semibold tracking-widest text-violet-400 uppercase mt-1">CINEMA & DRAMA</div>
+            <div class="text-sm sm:text-lg font-extrabold tracking-tight text-white leading-snug whitespace-nowrap">មើលរឿង Pro</div>
+            <div class="hidden sm:block text-[10px] font-semibold tracking-widest text-violet-400 uppercase mt-0.5 whitespace-nowrap">CINEMA & DRAMA</div>
           </div>
         </div>
 
@@ -45,10 +45,9 @@
         </nav>
       </div>
 
-      <div id="nav-right-actions" class="flex items-center gap-2.5 sm:gap-3"></div>
+      <div id="nav-right-actions" class="flex items-center gap-1.5 sm:gap-3 shrink-0"></div>
     </div>
   </header>
-
   <!-- MAIN HOME VIEW -->
   <main id="home-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7 animate-section">
     <section class="relative rounded-3xl overflow-hidden glass-card p-5 sm:p-7 lg:p-8 border border-white/10">
