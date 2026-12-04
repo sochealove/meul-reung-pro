@@ -426,3 +426,32 @@ select {
 .ep-btn-motion:active {
   transform: scale(0.95);
 }
+/* កែ Card និង Poster ឲ្យមានសមាមាត្រ 16:9 ប៉ុនក្របពណ៌ក្រហម */
+.movie-card,
+.movies-grid > *,
+.movie-grid > *,
+#movies-grid > * {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.movie-card img,
+.movies-grid img,
+.movie-grid img,
+#movies-grid img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block;
+}
+
+/* កែគម្លាត Grid លើទូរស័ព្ទឲ្យតូចល្មម */
+@media (max-width: 640px) {
+  .movies-grid,
+  .movie-grid,
+  #movies-grid {
+    gap: 10px !important;
+  }
+}
