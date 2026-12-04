@@ -756,3 +756,36 @@ button[aria-label="Close"] {
   width: 14px !important;
   height: 14px !important;
 }
+/* បង្រួម Poster (#player-top-poster) ឲ្យតូចល្មមនៅកណ្ដាល (ទាំង Mobile និង Desktop) */
+#player-modal div:has(> #player-top-poster) {
+  width: 72% !important;
+  max-width: 340px !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+#player-top-poster {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* បង្រួមចំណងជើងរឿង (#player-title) ឲ្យតូចល្មមស្អាត */
+#player-modal #player-title {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+
+@media (min-width: 640px) {
+  #player-modal #player-title {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+  }
+}
