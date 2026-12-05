@@ -108,7 +108,7 @@ const DEFAULT_MOVIES = [
     episodeCount: 1,
     episodeUrls: [],
     rating: "9.6",
-    price: 0,
+    price: 5,
     category: "ai18",
     poster: "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg",
     video: "https://www.youtube.com/embed/e0L1S6aP1vs",
@@ -142,6 +142,7 @@ function sanitizeMoviesList(list) {
     const count = isSinglePart && urls.length === 0 ? 1 : Math.max(1, urls.length, explicitCount);
     out.push({
       ...item,
+      category: item.category === 'ai18' ? 'ai18' : 'standard',
       episodeUrls: urls,
       episodeCount: count,
       episodes: `${count} ភាគ`
@@ -415,6 +416,11 @@ function renderNavbarRight() {
 }
 
 function handleAdult18NavClick() {
+  if (isAdminAuthenticated) {
+    switchView('home');
+    setFilter('ai18');
+    return;
+  }
   document.getElementById('user-age-input').value = '';
   openModal('age18-modal');
 }
@@ -431,7 +437,7 @@ function verifyAge18Submit(e) {
   isAge18Verified = true;
   switchView('home');
   setFilter('ai18');
-  showToast('បានផ្ទៀងផ្ទាត់អាយុ ១៨+ រួចរាល់!', 'success');
+  openBankScanModal(5, 'រឿង AI 18+ និយាយខ្មែរ');
 }
 
 function handleAdminButtonClick() {
@@ -474,25 +480,31 @@ function lockAdminSession() {
 function renderAdminTable() {
   const tbody = document.getElementById('admin-movies-tbody');
   if (!tbody) return;
-  tbody.innerHTML = movies.map(m => `
-    <tr>
-      <td class="py-3 px-5 font-semibold text-white">${m.title}</td>
-      <td class="py-3 px-5 text-xs text-zinc-300">${formatPostedEpisodesLabel(m)}</td>
-      <td class="py-3 px-5 text-xs text-amber-300">${Number(m.price || 0) === 0 ? 'Free' : '$' + Number(m.price).toFixed(2)}</td>
-      <td class="py-3 px-5 text-right">
-        <div class="inline-flex items-center justify-end gap-1.5">
-          <button type="button" onclick="watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">មើល</button>
-          <button type="button" onclick="openEditMovieModal(${m.id})" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">កែ</button>
-          <button type="button" onclick="deleteMovieById(${m.id})" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">លុប</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = movies.map(m => {
+    const catLabel = m.category === 'ai18'
+      ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px] font-bold">AI 18+</span>`
+      : `<span class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 text-[11px] font-bold">ទូទៅ</span>`;
+    return `
+      <tr>
+        <td class="py-3 px-5 font-semibold text-white">${m.title}</td>
+        <td class="py-3 px-5 text-xs">${catLabel}</td>
+        <td class="py-3 px-5 text-xs text-zinc-300">${formatPostedEpisodesLabel(m)}</td>
+        <td class="py-3 px-5 text-xs text-amber-300">${Number(m.price || 0) === 0 ? 'Free' : '$' + Number(m.price).toFixed(2)}</td>
+        <td class="py-3 px-5 text-right">
+          <div class="inline-flex items-center justify-end gap-1.5">
+            <button type="button" onclick="watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">មើល</button>
+            <button type="button" onclick="openEditMovieModal(${m.id})" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">កែ / ភាគបន្ទាប់</button>
+            <button type="button" onclick="deleteMovieById(${m.id})" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">លុប</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
   if (window.lucide) lucide.createIcons();
 }
 
 function setFilter(filter) {
-  if (filter === 'ai18' && !isAge18Verified) {
+  if (filter === 'ai18' && !isAge18Verified && !isAdminAuthenticated) {
     handleAdult18NavClick();
     return;
   }
@@ -534,7 +546,7 @@ function renderMovies() {
     const isAi18 = m.category === 'ai18';
 
     if (!matchText) return false;
-    if (currentFilter === 'ai18') return isAi18 && isAge18Verified;
+    if (currentFilter === 'ai18') return isAi18 && (isAge18Verified || isAdminAuthenticated);
     if (currentFilter === 'all') return !isAi18;
     if (currentFilter === 'free') return !isAi18 && Number(m.price || 0) === 0;
     if (currentFilter === 'vip') return !isAi18 && Number(m.price || 0) > 0;
@@ -558,23 +570,35 @@ function renderMovies() {
 function handleMovieClick(movieId) {
   const movie = movies.find(m => m.id === movieId);
   if (!movie) return;
-  if (movie.category === 'ai18' && !isAge18Verified) {
-    handleAdult18NavClick();
-    return;
-  }
-  const isFree = Number(movie.price || 0) === 0;
-  const isPurchased = userState.isLoggedIn && Array.isArray(userState.purchasedIds) && userState.purchasedIds.includes(movie.id);
-  if (isAdminAuthenticated || isFree || isPurchased) {
+
+  if (isAdminAuthenticated) {
     watchFullMovie(movie.id, 0);
     return;
   }
-  if (!userState.isLoggedIn) {
-    pendingAction = { type: 'open_movie', movieId: movie.id };
-    openAuthModal('login', 'សូម Login ជាមួយ Gmail ដើម្បីចាក់មើលរឿងពេញគ្រប់ភាគ');
+
+  if (movie.category === 'ai18') {
+    if (!isAge18Verified) {
+      handleAdult18NavClick();
+      return;
+    }
+    const isPurchasedAi18 = userState.isLoggedIn && Array.isArray(userState.purchasedIds) && userState.purchasedIds.includes(movie.id);
+    if (isPurchasedAi18) {
+      watchFullMovie(movie.id, 0);
+      return;
+    }
+    openBankScanModal(Number(movie.price || 5), movie.title);
     return;
   }
-  showToast('សូមបញ្ចូលលុយក្នុងកាបូបលុយដើម្បីបើកមើលរឿង VIP នេះ', 'info');
-  openModal('profile-modal');
+
+  const isVip = Number(movie.price || 0) > 0;
+  const isPurchased = userState.isLoggedIn && Array.isArray(userState.purchasedIds) && userState.purchasedIds.includes(movie.id);
+
+  if (!isVip || isPurchased) {
+    watchFullMovie(movie.id, 0);
+    return;
+  }
+
+  openBankScanModal(Number(movie.price || 1), movie.title);
 }
 
 function watchFullMovie(movieId, epIndex = 0) {
@@ -674,7 +698,7 @@ function shareCurrentMovie() {
 }
 
 function getActiveHeroSlides() {
-  const fromMovies = sanitizeMoviesList(movies).slice(0, 4).map(m => ({
+  const fromMovies = sanitizeMoviesList(movies).filter(m => m.category !== 'ai18').slice(0, 4).map(m => ({
     movieId: m.id,
     title: m.title,
     desc: m.desc,
@@ -810,9 +834,15 @@ function handleProfileAvatarSelect(e) {
   reader.readAsDataURL(file);
 }
 
-function openBankScanModal(amount = 5) {
+function openBankScanModal(amount = 5, movieTitle = '') {
   const amtInput = document.getElementById('topup-amount-input');
-  if (amtInput) amtInput.value = amount;
+  const hintEl = document.getElementById('bank-modal-movie-hint');
+  if (amtInput) amtInput.value = Math.max(0.5, Number(amount) || 5);
+  if (hintEl) {
+    hintEl.textContent = movieTitle
+      ? `ស្កេនបង់លុយសម្រាប់មើល៖ ${movieTitle}`
+      : 'ABA / ACLEDA';
+  }
   updateBankQrPreview();
   openModal('bank-scan-modal');
 }
@@ -863,6 +893,13 @@ function handleReceiptSelect(e) {
   }
   uploadedReceiptName = file.name;
   if (statusEl) statusEl.textContent = `✓ បានភ្ជាប់វិក្កយបត្រ៖ ${file.name}`;
+}
+
+function parseEpisodeUrlsTextarea(rawText) {
+  return String(rawText || '')
+    .split(/\r?\n/)
+    .map(line => normalizePlayableVideoUrl(line))
+    .filter(Boolean);
 }
 
 function triggerNewMovieUpload() {
@@ -921,8 +958,17 @@ function handleUploadMovieSubmit(e) {
     return;
   }
 
-  const genre = (document.getElementById('new-movie-genre')?.value || 'វាយប្រហារ / សម្រាយរឿង').trim();
-  const epCount = Math.max(1, parseInt(document.getElementById('new-movie-episodes')?.value || '1', 10) || 1);
+  const category = document.getElementById('new-movie-category')?.value === 'ai18' ? 'ai18' : 'standard';
+  const defaultGenre = category === 'ai18' ? 'AI 18+ • និយាយខ្មែរ' : 'វាយប្រហារ / សម្រាយរឿង';
+  const genre = (document.getElementById('new-movie-genre')?.value || defaultGenre).trim();
+
+  const video = normalizePlayableVideoUrl(document.getElementById('new-movie-video')?.value || '');
+  const nextEpUrls = parseEpisodeUrlsTextarea(document.getElementById('new-movie-next-episodes')?.value || '');
+  const episodeUrls = [...(video ? [video] : []), ...nextEpUrls];
+
+  const inputEpCount = Math.max(1, parseInt(document.getElementById('new-movie-episodes')?.value || '1', 10) || 1);
+  const epCount = Math.max(inputEpCount, episodeUrls.length);
+
   const priceType = document.getElementById('new-movie-price-type')?.value || 'free';
   const price = priceType === 'vip'
     ? Math.max(0.5, parseFloat(document.getElementById('new-movie-price')?.value || '1') || 1)
@@ -930,7 +976,6 @@ function handleUploadMovieSubmit(e) {
 
   const posterUrlInput = (document.getElementById('new-movie-poster-url')?.value || '').trim();
   const poster = newMovieUploadedPosterData || posterUrlInput || "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg";
-  const video = normalizePlayableVideoUrl(document.getElementById('new-movie-video')?.value || '');
   const desc = (document.getElementById('new-movie-desc')?.value || '').trim() ||
     `សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — ${title}។`;
 
@@ -940,12 +985,12 @@ function handleUploadMovieSubmit(e) {
     genre,
     episodes: `${epCount} ភាគ`,
     episodeCount: epCount,
-    episodeUrls: video ? [video] : [],
+    episodeUrls,
     rating: "9.5",
     price,
-    category: "standard",
+    category,
     poster,
-    video,
+    video: episodeUrls[0] || video,
     desc
   };
 
@@ -994,6 +1039,7 @@ function openEditMovieModal(movieId) {
   document.getElementById('edit-movie-id').value = movie.id;
   document.getElementById('edit-movie-title').value = movie.title || '';
   document.getElementById('edit-movie-genre').value = movie.genre || '';
+  document.getElementById('edit-movie-category').value = movie.category === 'ai18' ? 'ai18' : 'standard';
   document.getElementById('edit-movie-episodes').value = getPostedEpisodesCount(movie);
 
   const isVip = Number(movie.price || 0) > 0;
@@ -1005,7 +1051,12 @@ function openEditMovieModal(movieId) {
   const fileInput = document.getElementById('edit-movie-poster-file');
   if (fileInput) fileInput.value = '';
 
-  document.getElementById('edit-movie-video').value = movie.video || '';
+  const allUrls = Array.isArray(movie.episodeUrls) && movie.episodeUrls.length
+    ? movie.episodeUrls
+    : (movie.video ? [movie.video] : []);
+
+  document.getElementById('edit-movie-video').value = allUrls[0] || movie.video || '';
+  document.getElementById('edit-movie-next-episodes').value = allUrls.slice(1).join('\n');
   document.getElementById('edit-movie-desc').value = movie.desc || '';
 
   openModal('edit-movie-modal');
@@ -1025,8 +1076,16 @@ function handleEditMovieSubmit(e) {
     return;
   }
 
+  const category = document.getElementById('edit-movie-category')?.value === 'ai18' ? 'ai18' : 'standard';
   const genre = (document.getElementById('edit-movie-genre')?.value || 'វាយប្រហារ / សម្រាយរឿង').trim();
-  const epCount = Math.max(1, parseInt(document.getElementById('edit-movie-episodes')?.value || '1', 10) || 1);
+
+  const video = normalizePlayableVideoUrl(document.getElementById('edit-movie-video')?.value || '');
+  const nextEpUrls = parseEpisodeUrlsTextarea(document.getElementById('edit-movie-next-episodes')?.value || '');
+  const episodeUrls = [...(video ? [video] : []), ...nextEpUrls];
+
+  const inputEpCount = Math.max(1, parseInt(document.getElementById('edit-movie-episodes')?.value || '1', 10) || 1);
+  const epCount = Math.max(inputEpCount, episodeUrls.length);
+
   const priceType = document.getElementById('edit-movie-price-type')?.value || 'free';
   const price = priceType === 'vip'
     ? Math.max(0.5, parseFloat(document.getElementById('edit-movie-price')?.value || '1') || 1)
@@ -1034,18 +1093,19 @@ function handleEditMovieSubmit(e) {
 
   const posterUrlInput = (document.getElementById('edit-movie-poster-url')?.value || '').trim();
   const poster = editMovieUploadedPosterData || posterUrlInput || movies[idx].poster || "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg";
-  const video = normalizePlayableVideoUrl(document.getElementById('edit-movie-video')?.value || '');
   const desc = (document.getElementById('edit-movie-desc')?.value || '').trim() || movies[idx].desc || '';
 
   movies[idx] = {
     ...movies[idx],
     title,
     genre,
+    category,
     episodes: `${epCount} ភាគ`,
     episodeCount: epCount,
+    episodeUrls,
     price,
     poster,
-    video,
+    video: episodeUrls[0] || video,
     desc
   };
 
@@ -1053,7 +1113,7 @@ function handleEditMovieSubmit(e) {
   renderAdminTable();
   renderMovies();
   closeModal('edit-movie-modal');
-  showToast('បានរក្សាទុកការកែរឿងរួចរាល់!', 'success');
+  showToast('បានរក្សាទុកការកែ និងភាគបន្ទាប់រួចរាល់!', 'success');
 }
 
 function deleteMovieById(movieId) {
