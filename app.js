@@ -35,7 +35,7 @@ const DEFAULT_MOVIES = [
     title: "រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់",
     genre: "វាយប្រហារ / ផ្សងព្រេង / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 1,
+    episodeCount: 12,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -49,12 +49,12 @@ const DEFAULT_MOVIES = [
     title: "រឿង ដូនតាតូចឋានសួគ៌៖ ចាប់កំណើតក្នុងផ្នូរខ្មោច ( មួយភាគពេញ )",
     genre: "វាយប្រហារ / អាថ៌កំបាំង / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 1,
+    episodeCount: 12,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
     category: "standard",
-    poster: "https://i9.ytimg.com/vi_webp/ZwpLRkma1tg/mqdefault.webp?v=6a311160&sqp=CNSPzNgG&rs=AOn4CLDfP0Ul8BhDAZ3uuAAUfMgaNQ_fnw",
+    poster: "https://i.ytimg.com/vi/ZwpLRkma1tg/hqdefault.jpg",
     video: "https://www.youtube.com/embed/ZwpLRkma1tg",
     desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — រឿង ដូនតាតូចឋានសួគ៌៖ ចាប់កំណើតក្នុងផ្នូរខ្មោច ( មួយភាគពេញ )។"
   },
@@ -63,12 +63,12 @@ const DEFAULT_MOVIES = [
     title: "ស្ដេចទេវតាចាប់ជាតិសងសឹក | មួយរឿងចប់",
     genre: "វាយប្រហារ / ប្រយុទ្ធ / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 1,
+    episodeCount: 12,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
     category: "standard",
-    poster: "https://i9.ytimg.com/vi_webp/BWUApootPYU/mqdefault.webp?v=6a2d414a&sqp=CKyUzNgG&rs=AOn4CLCvwsDi4USfut8EmynLZfR4pN5Z-g",
+    poster: "https://i.ytimg.com/vi/BWUApootPYU/hqdefault.jpg",
     video: "https://www.youtube.com/embed/BWUApootPYU",
     desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — ស្ដេចទេវតាចាប់ជាតិសងសឹក | មួយរឿងចប់។"
   },
@@ -77,12 +77,12 @@ const DEFAULT_MOVIES = [
     title: "រៀបការខុសជំនាន់៖ ខ្ញុំរកលុយបានហូរហៀរក្នុងឆ្នាំគ្រោះទុរភិក្ស",
     genre: "កើតជាថ្មី / រៀបការ / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 1,
+    episodeCount: 12,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
     category: "standard",
-    poster: "https://i9.ytimg.com/vi_webp/Cnyt_67MYY4/mqdefault.webp?v=6a37b5fe&sqp=CNiWzNgG&rs=AOn4CLB93nLWVZxShTBjIq_l6Eq1yiHrfQ",
+    poster: "https://i.ytimg.com/vi/Cnyt_67MYY4/hqdefault.jpg",
     video: "https://www.youtube.com/embed/Cnyt_67MYY4",
     desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — រៀបការខុសជំនាន់៖ ខ្ញុំរកលុយបានហូរហៀរក្នុងឆ្នាំគ្រោះទុរភិក្ស។"
   },
@@ -91,12 +91,12 @@ const DEFAULT_MOVIES = [
     title: "កូនស្រីបង្កើត និងកូនស្រីចិញ្ចឹម (មួយភាគចប់)",
     genre: "គ្រួសារ / ដ្រាម៉ា / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 1,
+    episodeCount: 12,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
     category: "standard",
-    poster: "https://i9.ytimg.com/vi/go0emFRrdiI/mqdefault.jpg?v=6a254753&sqp=CIynzNgG&rs=AOn4CLB1wMJiwku3LOhSQgilXeNMolGsfQ",
+    poster: "https://i.ytimg.com/vi/go0emFRrdiI/hqdefault.jpg",
     video: "https://www.youtube.com/embed/go0emFRrdiI",
     desc: "សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — កូនស្រីបង្កើត និងកូនស្រីចិញ្ចឹម (មួយភាគចប់)។"
   },
@@ -110,8 +110,8 @@ const DEFAULT_MOVIES = [
     rating: "9.6",
     price: 0,
     category: "ai18",
-    poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
-    video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    poster: "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg",
+    video: "https://www.youtube.com/embed/e0L1S6aP1vs",
     videoType: "embed",
     desc: "រឿង AI 18+ និយាយខ្មែរ កំណត់សម្រាប់តែអ្នកដែលមានអាយុ ១៨ ឆ្នាំឡើងទៅប៉ុណ្ណោះ។"
   }
@@ -241,6 +241,10 @@ function getPostedEpisodesCount(movie) {
 
 function formatPostedEpisodesLabel(movie) {
   return `${getPostedEpisodesCount(movie)} ភាគ`;
+}
+
+function formatKhmerEpNumber(num) {
+  return String(num).padStart(2, '0');
 }
 
 function openTelegramContact() {
@@ -560,7 +564,10 @@ function watchFullMovie(movieId, epIndex = 0) {
   document.getElementById('player-subtitle').textContent = `${movie.genre || ''} • ${formatPostedEpisodesLabel(movie)}`;
   document.getElementById('player-movie-desc').textContent = movie.desc || '';
   const posterEl = document.getElementById('player-top-poster');
-  if (posterEl) posterEl.src = movie.poster || '';
+  if (posterEl) {
+    posterEl.style.display = 'block';
+    posterEl.src = movie.poster || '';
+  }
 
   updateReactionUI(movie.id);
 
@@ -580,8 +587,8 @@ function watchFullMovie(movieId, epIndex = 0) {
   const totalEps = getPostedEpisodesCount(movie);
   epBox.innerHTML = Array.from({ length: totalEps }, (_, i) => `
     <button onclick="watchFullMovie(${movie.id}, ${i})"
-      class="ep-btn-motion px-3 py-1.5 rounded-xl text-xs font-bold border ${i === epIndex ? 'bg-violet-600 text-white border-violet-400' : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-violet-500/40'}">
-      ភាគទី ${i + 1}
+      class="ep-btn-motion px-2.5 py-2 rounded-xl text-xs font-bold border text-center ${i === epIndex ? 'bg-violet-600 text-white border-violet-400' : 'bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-violet-500/40'}">
+      ភាគទី ${formatKhmerEpNumber(i + 1)}
     </button>
   `).join('');
 
