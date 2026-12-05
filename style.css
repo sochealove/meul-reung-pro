@@ -998,3 +998,46 @@ button[onclick*="signOut" i] {
   position: static !important;
   margin-top: 12px !important;
 }
+/* ស្ដារ #profile-modal ឲ្យគ្របពេញអេក្រង់ និង Scroll បានស្អាត */
+#profile-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 60 !important;
+  padding: 12px !important;
+}
+
+#profile-modal > div {
+  max-height: 90vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#profile-modal .overflow-y-auto {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  padding: 16px !important;
+  gap: 14px !important;
+}
+
+/* រៀបប៊ូតុង «ចាកចេញ» និងប៊ូតុងក្នុង #profile-modal ឲ្យស្អាត មិនបៀតគ្នា */
+#profile-modal button[onclick*="logoutUser" i] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}
+
+#profile-modal #profile-hero-display {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#profile-modal form input {
+  width: 100% !important;
+}
