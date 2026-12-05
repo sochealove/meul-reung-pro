@@ -875,3 +875,42 @@ button[aria-label="Close"] {
   display: flex !important;
   margin: 10px auto 0 auto !important;
 }
+/* លាក់ប៊ូតុង Admin តែលើទូរស័ព្ទ (កុំព្យូទ័រឃើញធម្មតា) */
+@media (max-width: 639px) {
+  header button:has([data-lucide="shield-check"]),
+  header button:has([data-lucide="shield"]),
+  header [id*="admin" i],
+  header [class*="admin" i],
+  nav button[id*="admin" i],
+  nav button[class*="admin" i] {
+    display: none !important;
+  }
+
+  /* រៀបប្លង់ User Profile លើទូរស័ព្ទឲ្យជិតគ្នា ស្អាត និងបង្ហាញប៊ូតុង LogOut ច្បាស់ */
+  [id*="profile" i] .flex,
+  [id*="profile" i] .space-y-4,
+  [id*="profile" i] .space-y-6,
+  [class*="profile" i] .flex,
+  [class*="profile" i] .space-y-4,
+  [class*="profile" i] .space-y-6 {
+    gap: 8px !important;
+  }
+
+  [id*="profile" i] button[id*="logout" i],
+  [id*="profile" i] button[id*="signout" i],
+  [id*="profile" i] button[class*="logout" i],
+  [id*="profile" i] button[class*="signout" i],
+  [class*="profile" i] button[id*="logout" i],
+  [class*="profile" i] button[id*="signout" i],
+  button[onclick*="logout" i],
+  button[onclick*="signOut" i] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+  }
+}
