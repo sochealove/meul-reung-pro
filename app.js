@@ -35,7 +35,7 @@ const DEFAULT_MOVIES = [
     title: "រឿង កុមារីជើងខ្លាំងបង្ក្រាបសត្វរាសី មួយភាគចប់",
     genre: "វាយប្រហារ / ផ្សងព្រេង / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 12,
+    episodeCount: 1,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -49,7 +49,7 @@ const DEFAULT_MOVIES = [
     title: "រឿង ដូនតាតូចឋានសួគ៌៖ ចាប់កំណើតក្នុងផ្នូរខ្មោច ( មួយភាគពេញ )",
     genre: "វាយប្រហារ / អាថ៌កំបាំង / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 12,
+    episodeCount: 1,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -63,7 +63,7 @@ const DEFAULT_MOVIES = [
     title: "ស្ដេចទេវតាចាប់ជាតិសងសឹក | មួយរឿងចប់",
     genre: "វាយប្រហារ / ប្រយុទ្ធ / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 12,
+    episodeCount: 1,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -77,7 +77,7 @@ const DEFAULT_MOVIES = [
     title: "រៀបការខុសជំនាន់៖ ខ្ញុំរកលុយបានហូរហៀរក្នុងឆ្នាំគ្រោះទុរភិក្ស",
     genre: "កើតជាថ្មី / រៀបការ / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 12,
+    episodeCount: 1,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -91,7 +91,7 @@ const DEFAULT_MOVIES = [
     title: "កូនស្រីបង្កើត និងកូនស្រីចិញ្ចឹម (មួយភាគចប់)",
     genre: "គ្រួសារ / ដ្រាម៉ា / សម្រាយរឿង",
     episodes: "1 ភាគចប់",
-    episodeCount: 12,
+    episodeCount: 1,
     episodeUrls: [],
     rating: "9.5",
     price: 0,
@@ -134,10 +134,12 @@ function sanitizeMoviesList(list) {
     seenIds.add(item.id);
     if (titleKey) seenTitles.add(titleKey);
     const urls = Array.isArray(item.episodeUrls) ? item.episodeUrls.filter(Boolean) : [];
-    const match = String(item.episodes || '').match(/\d+/);
+    const rawEpText = String(item.episodes || '');
+    const isSinglePart = rawEpText.includes('មួយភាគ') || rawEpText.includes('មួយរឿង');
+    const match = rawEpText.match(/\d+/);
     const parsedNum = match ? parseInt(match[0], 10) : 1;
     const explicitCount = Number(item.episodeCount) || parsedNum;
-    const count = Math.max(1, urls.length, explicitCount);
+    const count = isSinglePart && urls.length === 0 ? 1 : Math.max(1, urls.length, explicitCount);
     out.push({
       ...item,
       episodeUrls: urls,
@@ -233,9 +235,12 @@ function switchView(view) {
 
 function getPostedEpisodesCount(movie) {
   const urls = Array.isArray(movie.episodeUrls) ? movie.episodeUrls.filter(Boolean) : [];
-  const match = String(movie.episodes || '').match(/\d+/);
+  const rawEpText = String(movie.episodes || '');
+  const isSinglePart = rawEpText.includes('មួយភាគ') || rawEpText.includes('មួយរឿង');
+  const match = rawEpText.match(/\d+/);
   const parsedNum = match ? parseInt(match[0], 10) : 1;
   const explicitCount = Number(movie.episodeCount) || parsedNum;
+  if (isSinglePart && urls.length === 0) return 1;
   return Math.max(1, Math.min(500, Math.max(urls.length, explicitCount)));
 }
 
@@ -478,6 +483,10 @@ function setFilter(filter) {
     return;
   }
   currentFilter = filter;
+  document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active-nav', 'text-white', 'font-semibold'));
+  const activeNav = document.getElementById(`nav-link-${filter}`);
+  if (activeNav) activeNav.classList.add('active-nav', 'text-white', 'font-semibold');
+
   const heading = document.getElementById('section-heading-text');
   if (heading) {
     if (filter === 'all') heading.textContent = 'បញ្ជីរឿងថ្មីៗទាំងអស់';
