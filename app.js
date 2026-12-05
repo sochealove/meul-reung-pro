@@ -337,15 +337,22 @@ function saveState() {
 }
 
 function updateQuickUploadButton() {
-  const btn = document.getElementById('home-quick-upload-btn');
-  if (!btn) return;
-  if (isAdminAuthenticated) {
-    btn.classList.remove('hidden');
-    btn.classList.add('flex');
-  } else {
-    btn.classList.add('hidden');
-    btn.classList.remove('flex');
-  }
+  const btns = [
+    document.getElementById('home-quick-upload-btn'),
+    document.getElementById('section-upload-new-btn')
+  ];
+
+  btns.forEach((btn) => {
+    if (!btn) return;
+    if (isAdminAuthenticated) {
+      btn.classList.remove('hidden');
+      btn.classList.add('flex');
+    } else {
+      btn.classList.add('hidden');
+      btn.classList.remove('flex');
+    }
+  });
+
   if (window.lucide) lucide.createIcons();
 }
 
@@ -863,6 +870,10 @@ document.addEventListener('DOMContentLoaded', () => {
 let newMovieUploadedPosterData = "";
 
 function triggerNewMovieUpload() {
+  if (!isAdminAuthenticated) {
+    showAccessDeniedPopup('មុខងារ Upload រឿងថ្មី កំណត់សម្រាប់តែ Admin ប៉ុណ្ណោះ!');
+    return;
+  }
   newMovieUploadedPosterData = "";
   const form = document.getElementById('upload-movie-form');
   if (form) form.reset();
