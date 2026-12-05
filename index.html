@@ -175,6 +175,33 @@
     </section>
   </main>
 
+  <!-- MAIN FOOTER -->
+  <footer class="glass-nav mt-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+      <div class="flex items-center gap-2 text-center sm:text-left">
+        <span class="font-extrabold text-white">មើលរឿង Pro</span>
+        <span>•</span>
+        <span>Cinema & Drama • និយាយខ្មែរ</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="closePlayer(); switchView('home'); setFilter('all'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="hover:text-white transition">
+          ទំព័រដើម
+        </button>
+        <button type="button" onclick="closePlayer(); switchView('home'); setFilter('free');" class="hover:text-emerald-300 transition">
+          រឿង Free
+        </button>
+        <button type="button" onclick="closePlayer(); switchView('home'); setFilter('vip');" class="hover:text-amber-300 transition">
+          រឿង VIP
+        </button>
+        <button type="button" onclick="openTelegramContact()" class="px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>ទាក់ទង Admin (Telegram)</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
   <!-- ACCESS DENIED MODAL -->
   <div id="access-denied-modal" class="fixed inset-0 z-[80] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
     <div id="access-denied-card" class="glass-card w-full max-w-md rounded-3xl p-7 border border-rose-500/45 text-center space-y-5 shadow-2xl shadow-rose-950/50">
@@ -326,7 +353,7 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL (បានលុប Logout ខាងលើស្តាំ និងលុប «ទាក់ទង Admin» ចេញ) -->
+  <!-- PROFILE MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -489,7 +516,7 @@
     </div>
   </div>
 
-  <!-- PLAYER MODAL (រក្សា Share តែមួយ) -->
+  <!-- PLAYER MODAL -->
   <div id="player-modal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -542,12 +569,12 @@
           </div>
         </div>
 
-        <footer class="pt-3 border-t border-zinc-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+        <div class="pt-3 border-t border-zinc-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
           <span>មើលរឿង Pro • Cinema & Drama</span>
           <button type="button" onclick="openTelegramContact()" class="text-sky-400 hover:text-sky-300 font-bold">
             ទាក់ទង Admin (Telegram)
           </button>
-        </footer>
+        </div>
       </div>
     </div>
   </div>
