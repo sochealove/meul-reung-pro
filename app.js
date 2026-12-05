@@ -352,8 +352,8 @@ function renderNavbarRight() {
   const container = document.getElementById('nav-right-actions');
   if (!container) return;
   const adminBtnHtml = `
-    <button onclick="handleAdminButtonClick()" class="nav-admin-btn nav-pill-motion flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-[11px] sm:text-xs font-bold text-amber-300 shrink-0">
-      <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+    <button onclick="handleAdminButtonClick()" class="nav-admin-btn nav-pill-motion hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-bold text-amber-300 shrink-0">
+      <i data-lucide="shield-check" class="w-4 h-4"></i>
       <span>Admin</span>
     </button>
   `;
@@ -361,15 +361,15 @@ function renderNavbarRight() {
   if (userState.isLoggedIn) {
     container.innerHTML = `
       ${adminBtnHtml}
-      <button onclick="openModal('profile-modal')" class="nav-wallet-btn nav-pill-motion flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs shrink-0">
-        <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
-          <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+      <button onclick="openModal('profile-modal')" class="nav-wallet-btn nav-pill-motion flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs shrink-0">
+        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+          <i data-lucide="wallet" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
         </span>
         <div class="text-left leading-tight">
           <div class="text-[9px] text-zinc-400">កាបូបលុយ</div>
           <div class="font-bold text-amber-300">$${Number(userState.balance || 0).toFixed(2)}</div>
         </div>
-        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center ml-0.5">+</span>
+        <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center ml-0.5">+</span>
       </button>
 
       <button onclick="openModal('profile-modal')" class="nav-pill-motion flex items-center gap-1.5 sm:gap-2.5 pl-1 pr-2 sm:pr-3 py-1 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 shrink-0">
@@ -384,10 +384,10 @@ function renderNavbarRight() {
   } else {
     container.innerHTML = `
       ${adminBtnHtml}
-      <button onclick="openAuthModal('login')" class="nav-pill-motion px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0">
+      <button onclick="openAuthModal('login')" class="nav-pill-motion px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-xs font-semibold whitespace-nowrap shrink-0">
         Login
       </button>
-      <button onclick="openAuthModal('register')" class="btn-shimmer px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 text-white text-[11px] sm:text-xs font-bold shadow-lg shadow-violet-600/25 whitespace-nowrap shrink-0">
+      <button onclick="openAuthModal('register')" class="btn-shimmer px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-violet-600 to-purple-600 text-white text-xs font-bold shadow-lg shadow-violet-600/25 whitespace-nowrap shrink-0">
         ចុះឈ្មោះ
       </button>
     `;
