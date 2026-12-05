@@ -178,7 +178,6 @@ let isAge18Verified = false;
 let currentFilter = 'all';
 let pendingAction = null;
 let selectedBankMethod = 'ABA';
-let tempAvatarData = null;
 let uploadedReceiptName = '';
 let activePlayerMovieId = null;
 let activePlayerEpisodeIndex = 0;
@@ -284,7 +283,9 @@ function updateProfileModalUI() {
   if (emailEl) emailEl.textContent = `Email: ${userState.email || 'kousey7777@gmail.com'}`;
 
   const nameInput = document.getElementById('edit-profile-name');
-  if (nameInput) nameInput.value = userState.name || '';
+  if (nameInput && document.activeElement !== nameInput) {
+    nameInput.value = userState.name || '';
+  }
 
   const walletEl = document.getElementById('profile-wallet-amount');
   if (walletEl) walletEl.textContent = `$${Number(userState.balance || 0).toFixed(2)}`;
@@ -754,27 +755,29 @@ function logoutUser() {
   showToast('អ្នកបានចាកចេញពីគណនីរួចរាល់។', 'info');
 }
 
+function autoSaveProfileName(val) {
+  const clean = String(val || '').trim();
+  if (!clean) return;
+  userState.name = clean;
+  userState.initials = getInitials(clean);
+  try { localStorage.setItem('pro_user_v25', JSON.stringify(userState)); } catch (e) {}
+  renderNavbarRight();
+  const nameSpan = document.getElementById('profile-display-name');
+  if (nameSpan) nameSpan.textContent = userState.name;
+  const avatarWrap = document.getElementById('profile-avatar-wrap');
+  if (avatarWrap) avatarWrap.innerHTML = renderAvatarBadge("w-16 h-16 sm:w-20 sm:h-20 text-base");
+}
+
 function handleProfileAvatarSelect(e) {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (evt) => { tempAvatarData = evt.target.result; };
+  reader.onload = (evt) => {
+    userState.avatar = evt.target.result;
+    saveState();
+    showToast('បានផ្លាស់ប្តូររូប Avatar រួចរាល់!', 'success');
+  };
   reader.readAsDataURL(file);
-}
-
-function saveUserProfile(e) {
-  e.preventDefault();
-  const newName = document.getElementById('edit-profile-name').value.trim();
-  if (newName) {
-    userState.name = newName;
-    userState.initials = getInitials(newName);
-  }
-  if (tempAvatarData) {
-    userState.avatar = tempAvatarData;
-    tempAvatarData = null;
-  }
-  saveState();
-  showToast('បានកែប្រែប្រវត្តិរូបរួចរាល់!', 'success');
 }
 
 function openBankScanModal(amount = 5) {
