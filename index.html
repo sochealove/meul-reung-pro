@@ -143,7 +143,7 @@
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full md:w-auto">
-          <button id="home-quick-upload-btn" onclick="triggerNewMovieUpload()" class="hidden btn-shimmer px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-bold flex items-center gap-1.5 shrink-0">
+          <button id="home-quick-upload-btn" onclick="triggerNewMovieUpload()" class="hidden btn-shimmer px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-bold items-center gap-1.5 shrink-0">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
             <span>Upload រឿងថ្មី</span>
           </button>
@@ -259,15 +259,19 @@
         </div>
         <div>
           <h1 class="text-xl font-bold text-white">ផ្ទាំងគ្រប់គ្រង Admin</h1>
-          <p class="text-xs text-zinc-400">គ្រប់គ្រងបញ្ជីរឿង និងមើលវីដេអូ</p>
+          <p class="text-xs text-zinc-400">Upload រឿងថ្មី កែសម្រួល និងគ្រប់គ្រងបញ្ជីរឿង</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+        <button type="button" onclick="triggerNewMovieUpload()" class="btn-shimmer px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-lg shadow-violet-600/25 transition">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Upload រឿងថ្មី</span>
+        </button>
+        <button type="button" onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
           <i data-lucide="lock" class="w-4 h-4"></i>
           <span>ចាកចេញពី Admin</span>
         </button>
-        <button onclick="switchView('home')" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+        <button type="button" onclick="switchView('home')" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>ត្រឡប់ទៅមុខ Website</span>
         </button>
@@ -578,6 +582,7 @@
       </div>
     </div>
   </div>
+
   <!-- UPLOAD NEW MOVIE MODAL -->
   <div id="upload-movie-modal" class="fixed inset-0 z-[72] hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-violet-500/40 space-y-4 max-h-[92vh] overflow-y-auto">
@@ -658,6 +663,93 @@
           </button>
           <button type="submit" class="btn-shimmer px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-extrabold">
             រក្សាទុករឿងថ្មី
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT MOVIE MODAL -->
+  <div id="edit-movie-modal" class="fixed inset-0 z-[73] hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-4">
+    <div class="animate-modal glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-amber-500/40 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center">
+            <i data-lucide="pencil" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">កែព័ត៌មានរឿង</h3>
+            <p class="text-[11px] text-zinc-400">កែសម្រួល និងរក្សាទុកការផ្លាស់ប្តូរ</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('edit-movie-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="edit-movie-form" onsubmit="handleEditMovieSubmit(event)" class="space-y-3.5 text-sm">
+        <input id="edit-movie-id" type="hidden" />
+        <div>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំណងជើងរឿង *</label>
+          <input id="edit-movie-title" type="text" required
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-2.5 text-white outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទរឿង</label>
+            <input id="edit-movie-genre" type="text"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំនួនភាគ</label>
+            <input id="edit-movie-episodes" type="number" min="1" max="500"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទតម្លៃ</label>
+            <select id="edit-movie-price-type" onchange="toggleEditMoviePriceInput()"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+              <option value="free">ឥតគិតថ្លៃ (Free)</option>
+              <option value="vip">រឿងគិតថ្លៃ (VIP)</option>
+            </select>
+          </div>
+          <div id="edit-movie-price-wrap" class="hidden">
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">តម្លៃ (USD)</label>
+            <input id="edit-movie-price" type="number" step="0.50" min="0.50" value="1.00"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-zinc-300 text-xs font-semibold">Poster URL ឬ ជ្រើសរើសរូបភាពថ្មី</label>
+          <input id="edit-movie-poster-url" type="text"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          <input id="edit-movie-poster-file" type="file" accept="image/*" onchange="handleEditMoviePosterFile(event)"
+            class="block w-full text-[11px] text-zinc-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-zinc-200 file:text-zinc-900 hover:file:bg-white cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link វីដេអូ (YouTube Embed / MP4)</label>
+          <input id="edit-movie-video" type="text"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">សាច់រឿងសង្ខេប</label>
+          <textarea id="edit-movie-desc" rows="2"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('edit-movie-modal')" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition">
+            បោះបង់
+          </button>
+          <button type="submit" class="btn-shimmer px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 text-xs font-extrabold">
+            រក្សាទុកការកែ
           </button>
         </div>
       </form>
