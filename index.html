@@ -18,14 +18,14 @@
 
   <!-- NAVBAR -->
   <header class="glass-nav sticky top-0 z-[70]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4">
-      <div class="flex items-center gap-4 lg:gap-6 min-w-0">
-        <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0" onclick="closePlayer(); switchView('home'); setFilter('all')">
-          <div class="nav-brand-icon w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30">
-            <i data-lucide="film" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-1.5 sm:gap-4">
+      <div class="flex items-center gap-3 lg:gap-6 min-w-0">
+        <div class="flex items-center gap-2 cursor-pointer group shrink-0" onclick="closePlayer(); switchView('home'); setFilter('all')">
+          <div class="nav-brand-icon w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30 shrink-0">
+            <i data-lucide="film" class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white"></i>
           </div>
-          <div class="transition-transform duration-300 group-hover:translate-x-0.5">
-            <div class="text-xs sm:text-lg font-extrabold tracking-tight text-white leading-snug whitespace-nowrap">មើលរឿង Pro</div>
+          <div class="transition-transform duration-300 group-hover:translate-x-0.5 min-w-0">
+            <div class="text-[11px] sm:text-lg font-extrabold tracking-tight text-white leading-snug whitespace-nowrap">មើលរឿង Pro</div>
             <div class="hidden sm:block text-[10px] font-semibold tracking-widest text-violet-400 uppercase mt-0.5 whitespace-nowrap">CINEMA & DRAMA</div>
           </div>
         </div>
@@ -45,7 +45,7 @@
         </nav>
       </div>
 
-      <div id="nav-right-actions" class="flex items-center gap-1.5 sm:gap-3 shrink-0"></div>
+      <div id="nav-right-actions" class="flex items-center gap-1 sm:gap-2.5 shrink-0"></div>
     </div>
   </header>
 
@@ -322,82 +322,87 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL -->
-  <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
-    <div class="animate-modal glass-card w-full max-w-3xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/80">
-        <span class="text-sm font-extrabold text-white flex items-center gap-2">
+  <!-- PROFILE MODAL (រៀបតាមគំរូ image_29777b.png) -->
+  <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
+    <div class="animate-modal glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
+        <span class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">
           <i data-lucide="user-circle" class="w-4 h-4 text-violet-400"></i> ប្រវត្តិរូប និងកាបូបលុយរបស់ខ្ញុំ
         </span>
-        <div class="flex items-center gap-2">
-          <button onclick="logoutUser()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition">
-            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-            <span>ចាកចេញ</span>
-          </button>
-          <button onclick="closeModal('profile-modal')" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
+        <button onclick="closeModal('profile-modal')" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
 
-      <div class="p-6 overflow-y-auto space-y-6">
-        <div class="rounded-2xl bg-zinc-900/85 border border-violet-500/20 p-5 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div id="profile-hero-display" class="flex items-center gap-4"></div>
-            <button type="button" onclick="openTelegramContact()" class="px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-2 shrink-0 transition">
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>ទាក់ទង Admin តាម Telegram</span>
-            </button>
-          </div>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
+        <!-- ប្រអប់ប្រវត្តិរូបខាងលើដូចគំរូ -->
+        <div class="rounded-2xl bg-[#18181d] border border-white/10 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5 min-w-0 flex-1">
+              <div id="profile-avatar-wrap" class="shrink-0"></div>
+              <div class="space-y-2 min-w-0 flex-1">
+                <div id="profile-name-heading" class="text-sm sm:text-base font-extrabold text-violet-400 flex items-center gap-1.5 truncate">
+                  <i data-lucide="user" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span id="profile-display-name">គណនីរបស់ខ្ញុំ</span>
+                </div>
+                <div id="profile-display-email" class="text-xs text-zinc-400 truncate">Email: kousey7777@gmail.com</div>
 
-          <form onsubmit="saveUserProfile(event)" class="pt-4 border-t border-zinc-800/80 space-y-3 text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-zinc-300 mb-1 text-xs font-medium">កែឈ្មោះរបស់អ្នក</label>
-                <input id="edit-profile-name" type="text" required
-                  class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
-              </div>
-              <div>
-                <label class="block text-zinc-300 mb-1 text-xs font-medium">ប្តូររូបភាព Profile</label>
-                <input id="edit-profile-avatar-file" type="file" accept="image/*" onchange="handleProfileAvatarSelect(event)"
-                  class="block w-full text-xs text-zinc-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer" />
+                <form onsubmit="saveUserProfile(event)" class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <input id="edit-profile-name" type="text" required
+                    class="bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none w-40 sm:w-44" />
+                  <input id="edit-profile-avatar-file" type="file" accept="image/*" onchange="handleProfileAvatarSelect(event)"
+                    class="block text-[11px] text-zinc-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-zinc-200 file:text-zinc-900 hover:file:bg-white cursor-pointer max-w-[200px]" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-white text-xs font-bold transition whitespace-nowrap">
+                    ផ្លាស់ប្តូររូប
+                  </button>
+                </form>
               </div>
             </div>
-            <div class="flex justify-end">
-              <button type="submit" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
-                រក្សាទុកប្រវត្តិរូប
+
+            <!-- ប្រអប់ពិន្ទុ / កាបូបលុយខាងស្តាំ -->
+            <div class="rounded-2xl bg-[#241c14] border border-amber-500/35 px-4 py-3 text-center md:w-56 shrink-0 space-y-1.5">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-300">
+                កាបូបលុយ៖ <span id="profile-wallet-amount">$0.00</span>
+              </div>
+              <div class="text-[10px] text-amber-200/75 leading-tight">
+                បង់លុយ ១ ដងលើរឿងណាមួយ អាចមើលបានគ្រប់ភាគ
+              </div>
+              <button type="button" onclick="openBankScanModal(5)"
+                class="w-full py-1.5 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[11px] font-bold transition">
+                ស្កេនបញ្ចូលលុយ (ABA / ACLEDA)
               </button>
             </div>
-          </form>
-        </div>
-
-        <div class="rounded-2xl bg-gradient-to-r from-amber-950/45 via-zinc-900 to-violet-950/50 border border-amber-500/30 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="text-xs text-amber-300 font-semibold flex items-center gap-1.5">
-              <i data-lucide="wallet" class="w-4 h-4"></i> កាបូបលុយ (សមតុល្យនៅសល់)
-            </span>
-            <div id="profile-wallet-amount" class="text-3xl font-extrabold text-white mt-1">$0.00</div>
-            <p class="text-xs text-zinc-400 mt-1">បង់លុយ ១ ដងលើរឿងណាមួយ អាចមើលបានគ្រប់ភាគទាំងអស់</p>
           </div>
-          <button type="button" onclick="openBankScanModal(5)" class="btn-shimmer px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 text-xs font-extrabold flex items-center gap-2 shrink-0">
-            <i data-lucide="qr-code" class="w-4 h-4"></i>
-            <span>ស្កេនបញ្ចូលលុយ (ABA / ACLEDA)</span>
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" onclick="closeModal('profile-modal'); switchView('home'); setFilter('all');"
+              class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition">
+              ទំព័រដើម
+            </button>
+            <button type="button" onclick="logoutUser()"
+              class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+              ចាកចេញ (Logout)
+            </button>
+            <button type="button" onclick="openTelegramContact()"
+              class="px-3.5 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold transition">
+              ទាក់ទង Admin
+            </button>
+          </div>
         </div>
 
-        <!-- រឿងដែលបានទិញរួច -->
-        <div class="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 space-y-3">
-          <h4 class="text-sm font-bold text-sky-400 flex items-center gap-2">
-            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <!-- រឿងដែលអ្នកបានទិញរួច (Grid 2 លើទូរស័ព្ទ / 3 លើកុំព្យូទ័រ) -->
+        <div class="space-y-3">
+          <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-amber-400"></span>
             <span>រឿងដែលអ្នកបានទិញរួច (<span id="purchased-count">0</span>)</span>
           </h4>
           <div id="profile-purchased-list"></div>
         </div>
 
-        <!-- រឿងឥតគិតថ្លៃ Free -->
-        <div class="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 space-y-3">
-          <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
-            <i data-lucide="gift" class="w-4 h-4"></i>
+        <!-- រឿងឥតគិតថ្លៃ Free (Grid 2 លើទូរស័ព្ទ / 3 លើកុំព្យូទ័រ) -->
+        <div class="space-y-3">
+          <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+            <span class="w-1 h-4 rounded-full bg-emerald-400"></span>
             <span>រឿងឥតគិតថ្លៃ Free (<span id="free-count">0</span>)</span>
           </h4>
           <div id="profile-free-list"></div>
