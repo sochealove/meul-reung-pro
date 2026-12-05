@@ -326,7 +326,7 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL -->
+  <!-- PROFILE MODAL (បានលុប Logout ខាងលើស្តាំ និងលុប «ទាក់ទង Admin» ចេញ) -->
   <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -344,15 +344,9 @@
             <div class="flex items-start gap-3.5 min-w-0 flex-1">
               <div id="profile-avatar-wrap" class="shrink-0"></div>
               <div class="space-y-2.5 min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <div id="profile-name-heading" class="text-sm sm:text-base font-extrabold text-violet-400 flex items-center gap-1.5 truncate">
-                    <i data-lucide="user" class="w-4 h-4 text-violet-400 shrink-0"></i>
-                    <span id="profile-display-name">គណនីរបស់ខ្ញុំ</span>
-                  </div>
-                  <button type="button" onclick="logoutUser()"
-                    class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
-                    Logout
-                  </button>
+                <div id="profile-name-heading" class="text-sm sm:text-base font-extrabold text-violet-400 flex items-center gap-1.5 truncate">
+                  <i data-lucide="user" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span id="profile-display-name">គណនីរបស់ខ្ញុំ</span>
                 </div>
 
                 <div id="profile-display-email" class="text-xs text-zinc-400 truncate">Email: kousey7777@gmail.com</div>
@@ -390,10 +384,6 @@
             <button type="button" onclick="logoutUser()"
               class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
               ចាកចេញ (Logout)
-            </button>
-            <button type="button" onclick="openTelegramContact()"
-              class="px-3.5 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-bold transition">
-              ទាក់ទង Admin
             </button>
           </div>
         </div>
@@ -499,7 +489,7 @@
     </div>
   </div>
 
-  <!-- PLAYER MODAL -->
+  <!-- PLAYER MODAL (រក្សា Share តែមួយ) -->
   <div id="player-modal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -519,7 +509,6 @@
             </div>
           </div>
 
-          <!-- មានតែមួយប៊ូតុង Share ស្អាតក្នុងជួរតែមួយ -->
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
             <button id="btn-movie-like" type="button" onclick="toggleMovieLike()"
               class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2 whitespace-nowrap">
