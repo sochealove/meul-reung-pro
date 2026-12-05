@@ -1126,21 +1126,31 @@ function updateProfileModalUI() {
   document.getElementById('purchased-count').textContent = purchased.length;
   document.getElementById('free-count').textContent = freeList.length;
 
-  document.getElementById('profile-purchased-list').innerHTML = purchased.length
-    ? purchased.map(m => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+ document.getElementById('profile-purchased-list').innerHTML = purchased.length
+  ? purchased.map(m => `
+      <div onclick="closeModal('profile-modal'); watchFullMovie(${m.id}, 0);"
+           class="cursor-pointer bg-zinc-950 border border-zinc-800 hover:border-violet-500/70 transition">
+        <img src="${m.poster || m.thumbnail || ''}" alt="${m.title}" loading="lazy" />
+        <div class="p-2 flex items-center justify-between gap-2">
           <span class="text-xs font-semibold text-white truncate">${m.title} (${formatPostedEpisodesLabel(m)})</span>
-          <button onclick="closeModal('profile-modal'); watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-violet-600 text-white text-xs font-bold shrink-0">មើល</button>
+          <span class="px-2 py-0.5 rounded bg-violet-600 text-white text-[10px] font-bold shrink-0">មើល</span>
         </div>
-      `).join('')
-    : `<p class="text-xs text-zinc-500">មិនទាន់មានរឿងដែលបានទិញទេ។</p>`;
+      </div>
+    `).join('')
+  : `<p class="text-xs text-zinc-500 col-span-full">មិនទាន់មានរឿងដែលបានទិញទេ។</p>`;
 
-  document.getElementById('profile-free-list').innerHTML = freeList.map(m => `
-    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
-      <span class="text-xs font-semibold text-white truncate">${m.title}</span>
-      <button onclick="closeModal('profile-modal'); watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">មើល</button>
-    </div>
-  `).join('');
+document.getElementById('profile-free-list').innerHTML = freeList.length
+  ? freeList.map(m => `
+      <div onclick="closeModal('profile-modal'); watchFullMovie(${m.id}, 0);"
+           class="cursor-pointer bg-zinc-950 border border-zinc-800 hover:border-emerald-500/70 transition">
+        <img src="${m.poster || m.thumbnail || ''}" alt="${m.title}" loading="lazy" />
+        <div class="p-2 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-white truncate">${m.title}</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0">Free</span>
+        </div>
+      </div>
+    `).join('')
+  : `<p class="text-xs text-zinc-500 col-span-full">មិនទាន់មានរឿង Free ទេ។</p>`;
 }
 
 function verifyAdminLogin(e) {
