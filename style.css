@@ -967,3 +967,79 @@ button[aria-label="Close"] {
     margin-bottom: 10px !important;
   }
 }
+/* =========================================================
+   រៀបប្លង់ User Profile និង «រឿងដែលអ្នកបានទិញរួច» តាមរូបគំរូ
+   ========================================================= */
+
+[id*="profile" i] > div:first-child,
+[class*="profile-card" i],
+[class*="profile-box" i],
+[id*="user-profile" i] > div:first-child {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+}
+
+/* ជួរខាងលើ៖ Avatar + ព័ត៌មាន/Upload + ប្រអប់ពិន្ទុ/សមតុល្យ */
+[id*="profile" i] img[alt*="avatar" i],
+[id*="profile" i] img[alt*="profile" i],
+[class*="profile" i] img[alt*="avatar" i],
+[class*="profile" i] img[alt*="profile" i],
+[id*="profile" i] .rounded-full:first-child {
+  width: 72px !important;
+  height: 72px !important;
+  min-width: 72px !important;
+  border-radius: 9999px !important;
+  object-fit: cover !important;
+}
+
+/* ប៊ូតុងចាកចេញ (Logout) ពណ៌ក្រហមច្បាស់លេចធ្លោ */
+button[id*="logout" i],
+button[id*="signout" i],
+button[class*="logout" i],
+button[class*="signout" i],
+button[onclick*="logout" i],
+button[onclick*="signOut" i],
+a[id*="logout" i],
+a[class*="logout" i] {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border: 1px solid #f87171 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+/* Grid 3 ជួរសម្រាប់ «រឿងដែលអ្នកបានទិញរួច» លើកុំព្យូទ័រ និង 2 ជួរលើទូរស័ព្ទ */
+[id*="purchased" i],
+[class*="purchased" i],
+[id*="bought" i],
+[class*="bought" i],
+[id*="my-movies" i],
+[class*="my-movies" i] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+@media (min-width: 768px) {
+  [id*="purchased" i],
+  [class*="purchased" i],
+  [id*="bought" i],
+  [class*="bought" i],
+  [id*="my-movies" i],
+  [class*="my-movies" i] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+}
