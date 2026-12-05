@@ -859,3 +859,93 @@ document.addEventListener('DOMContentLoaded', () => {
   updateProfileModalUI();
   if (window.lucide) window.lucide.createIcons();
 });
+
+let newMovieUploadedPosterData = "";
+
+function triggerNewMovieUpload() {
+  newMovieUploadedPosterData = "";
+  const form = document.getElementById('upload-movie-form');
+  if (form) form.reset();
+  toggleNewMoviePriceInput();
+  openModal('upload-movie-modal');
+}
+
+function toggleNewMoviePriceInput() {
+  const typeEl = document.getElementById('new-movie-price-type');
+  const wrapEl = document.getElementById('new-movie-price-wrap');
+  if (!typeEl || !wrapEl) return;
+  if (typeEl.value === 'vip') {
+    wrapEl.classList.remove('hidden');
+  } else {
+    wrapEl.classList.add('hidden');
+  }
+}
+
+function handleNewMoviePosterFile(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    newMovieUploadedPosterData = evt.target.result || "";
+    const urlInput = document.getElementById('new-movie-poster-url');
+    if (urlInput && newMovieUploadedPosterData) {
+      urlInput.value = "";
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function normalizePlayableVideoUrl(rawUrl) {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return "";
+  const watchMatch = clean.match(/youtube\.com\/watch\?v=([A-Za-z0-9_-]{6,})/);
+  if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+  const shortMatch = clean.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+  if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+  return clean;
+}
+
+function handleUploadMovieSubmit(e) {
+  e.preventDefault();
+  const title = (document.getElementById('new-movie-title')?.value || '').trim();
+  if (!title) {
+    showToast('សូមបញ្ចូលចំណងជើងរឿង!', 'info');
+    return;
+  }
+
+  const genre = (document.getElementById('new-movie-genre')?.value || 'វាយប្រហារ / សម្រាយរឿង').trim();
+  const epCount = Math.max(1, parseInt(document.getElementById('new-movie-episodes')?.value || '1', 10) || 1);
+  const priceType = document.getElementById('new-movie-price-type')?.value || 'free';
+  const price = priceType === 'vip'
+    ? Math.max(0.5, parseFloat(document.getElementById('new-movie-price')?.value || '1') || 1)
+    : 0;
+
+  const posterUrlInput = (document.getElementById('new-movie-poster-url')?.value || '').trim();
+  const poster = newMovieUploadedPosterData || posterUrlInput || "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg";
+  const video = normalizePlayableVideoUrl(document.getElementById('new-movie-video')?.value || '');
+  const desc = (document.getElementById('new-movie-desc')?.value || '').trim() ||
+    `សាច់រឿងទាំងមូលដោយសង្ខេប ងាយយល់ — ${title}។`;
+
+  const newMovie = {
+    id: Date.now(),
+    title,
+    genre,
+    episodes: `${epCount} ភាគ`,
+    episodeCount: epCount,
+    episodeUrls: video ? [video] : [],
+    rating: "9.5",
+    price,
+    category: "standard",
+    poster,
+    video,
+    desc
+  };
+
+  movies = sanitizeMoviesList([newMovie, ...movies]);
+  saveState();
+  switchView('home');
+  renderMovies();
+  if (isAdminAuthenticated) renderAdminTable();
+  closeModal('upload-movie-modal');
+  showToast('បាន Upload រឿងថ្មីរួចរាល់!', 'success');
+}
