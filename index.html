@@ -87,7 +87,7 @@
 
         <div class="lg:col-span-5">
           <div class="hero-slide-box relative rounded-2xl overflow-hidden border border-white/15 bg-zinc-950 shadow-2xl aspect-[16/9] max-h-[210px] sm:max-h-[240px] w-full group">
-            <img id="hero-carousel-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" alt="Slide Poster"
+            <img id="hero-carousel-img" src="https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg" alt="Slide Poster"
               class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 cursor-pointer" onclick="openCurrentHeroSlide()" />
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
 
@@ -118,7 +118,7 @@
 
     <section class="space-y-4 sm:space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-        <!-- Filter Pills រៀបស្មើស្អាត ២ ជួរលើទូរស័ព្ទ -->
+        <!-- Filter Pills រៀបស្មើស្អាត មិនត្រួតគ្នា -->
         <div class="filter-pills-wrap flex flex-col gap-2 w-full md:w-auto">
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="setFilter('all')" id="pill-all" class="filter-pill px-3.5 py-2 rounded-full text-xs font-bold bg-violet-600 text-white shadow-lg shadow-violet-600/25 transition whitespace-nowrap">
@@ -133,10 +133,12 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="handleMyMoviesNavClick()" id="pill-purchased" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-sky-500/40 flex items-center gap-1.5 transition whitespace-nowrap">
-              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-sky-400"></i> ដែលបានទិញរួច
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+              <span>ដែលបានទិញរួច</span>
             </button>
             <button onclick="handleAdult18NavClick()" id="pill-ai18" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold bg-zinc-900 border border-zinc-800 text-rose-300 hover:border-rose-500/40 flex items-center gap-1.5 transition whitespace-nowrap">
-              <span class="w-2 h-2 rounded-full bg-rose-400"></span> រឿង AI 18+ និយាយខ្មែរ
+              <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+              <span>រឿង AI 18+ និយាយខ្មែរ</span>
             </button>
           </div>
         </div>
@@ -325,7 +327,7 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL -->
+  <!-- PROFILE MODAL (កែតាម image_33e45f.jpg) -->
   <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -343,18 +345,26 @@
             <div class="flex items-start gap-3.5 min-w-0 flex-1">
               <div id="profile-avatar-wrap" class="shrink-0"></div>
               <div class="space-y-2.5 min-w-0 flex-1">
-                <div id="profile-name-heading" class="text-sm sm:text-base font-extrabold text-violet-400 flex items-center gap-1.5 truncate">
-                  <i data-lucide="user" class="w-4 h-4 text-violet-400 shrink-0"></i>
-                  <span id="profile-display-name">គណនីរបស់ខ្ញុំ</span>
+                <div class="flex items-center justify-between gap-2">
+                  <div id="profile-name-heading" class="text-sm sm:text-base font-extrabold text-violet-400 flex items-center gap-1.5 truncate">
+                    <i data-lucide="user" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                    <span id="profile-display-name">គណនីរបស់ខ្ញុំ</span>
+                  </div>
+                  <button type="button" onclick="logoutUser()"
+                    class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
+                    Logout
+                  </button>
                 </div>
+
                 <div id="profile-display-email" class="text-xs text-zinc-400 truncate">Email: kousey7777@gmail.com</div>
 
-                <!-- យកប៊ូតុង "ផ្លាស់ប្តូររូប" ចេញ ហើយតម្រង់ Input ឱ្យស្មើស្អាត -->
-                <div class="space-y-2 max-w-[230px]">
+                <div class="space-y-2 max-w-[240px]">
                   <input id="edit-profile-name" type="text" oninput="autoSaveProfileName(this.value)"
                     class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-lg px-3 py-1.5 text-xs text-white outline-none" />
-                  <input id="edit-profile-avatar-file" type="file" accept="image/*" onchange="handleProfileAvatarSelect(event)"
-                    class="block w-full text-[11px] text-zinc-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-zinc-200 file:text-zinc-900 hover:file:bg-white cursor-pointer" />
+                  <div class="flex items-center gap-2">
+                    <input id="edit-profile-avatar-file" type="file" accept="image/*" onchange="handleProfileAvatarSelect(event)"
+                      class="block w-full text-[11px] text-zinc-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-zinc-200 file:text-zinc-900 hover:file:bg-white cursor-pointer" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -490,9 +500,9 @@
     </div>
   </div>
 
-  <!-- PLAYER MODAL -->
+  <!-- PLAYER MODAL (កែតាម image_33f722.jpg និង image_33fea7.jpg) -->
   <div id="player-modal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md items-center justify-center p-3 sm:p-4">
-    <div class="animate-modal glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
+    <div class="animate-modal glass-card w-full max-w-5xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
         <span id="player-title" class="text-sm sm:text-base font-extrabold text-white truncate">កំពុងចាក់រឿង</span>
         <button onclick="closePlayer()" aria-label="Close" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
@@ -502,41 +512,56 @@
 
       <div class="p-4 sm:p-6 overflow-y-auto space-y-5">
         <div class="poster-glint relative rounded-2xl bg-zinc-900/80 border border-white/10 p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="space-y-2 min-w-0 w-full">
-              <div>
-                <img id="player-top-poster" src="" alt="Movie Poster" />
-              </div>
-              <p id="player-subtitle" class="text-xs text-zinc-400"></p>
+          <div class="flex flex-col sm:flex-row items-start gap-4">
+            <img id="player-top-poster" src="" alt="Movie Poster" onerror="this.style.display='none'" />
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <p id="player-subtitle" class="text-xs font-semibold text-violet-300"></p>
               <p id="player-movie-desc" class="text-xs text-zinc-300 leading-relaxed"></p>
             </div>
           </div>
 
+          <!-- ជួរ Like / បេះដូង / Share ស្ថិតក្នុងជួរតែមួយស្មើគ្នា -->
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
             <button id="btn-movie-like" type="button" onclick="toggleMovieLike()"
-              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2">
-              <i data-lucide="thumbs-up" class="w-4 h-4 text-sky-400"></i>
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+              <i data-lucide="thumbs-up" class="w-4 h-4 text-sky-400 shrink-0"></i>
               <span>Like</span>
               <span id="movie-like-count" class="text-sky-300">0</span>
             </button>
 
             <button type="button" onclick="giveMovieHeart(event)"
-              class="reaction-btn px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-bold flex items-center gap-2">
-              <span id="heart-icon-wrap" class="inline-flex">❤️</span>
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+              <span id="heart-icon-wrap" class="inline-flex shrink-0">❤️</span>
               <span>បេះដូង</span>
               <span id="movie-heart-count" class="text-rose-300">0</span>
             </button>
 
             <button type="button" onclick="shareCurrentMovie()"
-              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2">
-              <i data-lucide="share-2" class="w-4 h-4 text-violet-400"></i>
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+              <i data-lucide="share-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
               <span>Share</span>
             </button>
           </div>
         </div>
 
-        <div id="player-video-box" class="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800"></div>
-        <div id="player-episodes-box" class="flex flex-wrap gap-2"></div>
+        <!-- Video + Episodes Grid (លើ Desktop ភាគនៅខាងស្តាំ Video ដូច image_33fea7.jpg) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-8">
+            <div id="player-video-box" class="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800"></div>
+          </div>
+          <div class="lg:col-span-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 p-3.5 space-y-2.5">
+            <div class="text-xs font-extrabold text-zinc-300">បញ្ជីភាគ</div>
+            <div id="player-episodes-box" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Footer ក្នុង Player Modal -->
+        <footer class="pt-3 border-t border-zinc-800/90 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+          <span>មើលរឿង Pro • Cinema & Drama</span>
+          <button type="button" onclick="openTelegramContact()" class="text-sky-400 hover:text-sky-300 font-bold">
+            ទាក់ទង Admin (Telegram)
+          </button>
+        </footer>
       </div>
     </div>
   </div>
