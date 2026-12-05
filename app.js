@@ -184,6 +184,8 @@ let uploadedReceiptName = '';
 let activePlayerMovieId = null;
 let activePlayerEpisodeIndex = 0;
 let heroSlideIndex = 0;
+let newMovieUploadedPosterData = "";
+let editMovieUploadedPosterData = "";
 
 function showToast(message, type = 'info') {
   const box = document.getElementById('toast-box');
@@ -478,10 +480,15 @@ function renderAdminTable() {
       <td class="py-3 px-5 text-xs text-zinc-300">${formatPostedEpisodesLabel(m)}</td>
       <td class="py-3 px-5 text-xs text-amber-300">${Number(m.price || 0) === 0 ? 'Free' : '$' + Number(m.price).toFixed(2)}</td>
       <td class="py-3 px-5 text-right">
-        <button onclick="watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-violet-600 text-white text-xs font-bold">មើល</button>
+        <div class="inline-flex items-center justify-end gap-1.5">
+          <button type="button" onclick="watchFullMovie(${m.id}, 0)" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">មើល</button>
+          <button type="button" onclick="openEditMovieModal(${m.id})" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">កែ</button>
+          <button type="button" onclick="deleteMovieById(${m.id})" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition">លុប</button>
+        </div>
       </td>
     </tr>
   `).join('');
+  if (window.lucide) lucide.createIcons();
 }
 
 function setFilter(filter) {
@@ -858,17 +865,6 @@ function handleReceiptSelect(e) {
   if (statusEl) statusEl.textContent = `✓ បានភ្ជាប់វិក្កយបត្រ៖ ${file.name}`;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderNavbarRight();
-  updateQuickUploadButton();
-  renderHeroSlide(0);
-  renderMovies();
-  updateProfileModalUI();
-  if (window.lucide) window.lucide.createIcons();
-});
-
-let newMovieUploadedPosterData = "";
-
 function triggerNewMovieUpload() {
   if (!isAdminAuthenticated) {
     showAccessDeniedPopup('មុខងារ Upload រឿងថ្មី កំណត់សម្រាប់តែ Admin ប៉ុណ្ណោះ!');
@@ -918,6 +914,7 @@ function normalizePlayableVideoUrl(rawUrl) {
 
 function handleUploadMovieSubmit(e) {
   e.preventDefault();
+  if (!isAdminAuthenticated) return;
   const title = (document.getElementById('new-movie-title')?.value || '').trim();
   if (!title) {
     showToast('សូមបញ្ចូលចំណងជើងរឿង!', 'info');
@@ -954,9 +951,128 @@ function handleUploadMovieSubmit(e) {
 
   movies = sanitizeMoviesList([newMovie, ...movies]);
   saveState();
-  switchView('home');
   renderMovies();
   if (isAdminAuthenticated) renderAdminTable();
   closeModal('upload-movie-modal');
   showToast('បាន Upload រឿងថ្មីរួចរាល់!', 'success');
 }
+
+function toggleEditMoviePriceInput() {
+  const typeEl = document.getElementById('edit-movie-price-type');
+  const wrapEl = document.getElementById('edit-movie-price-wrap');
+  if (!typeEl || !wrapEl) return;
+  if (typeEl.value === 'vip') {
+    wrapEl.classList.remove('hidden');
+  } else {
+    wrapEl.classList.add('hidden');
+  }
+}
+
+function handleEditMoviePosterFile(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    editMovieUploadedPosterData = evt.target.result || "";
+    const urlInput = document.getElementById('edit-movie-poster-url');
+    if (urlInput && editMovieUploadedPosterData) {
+      urlInput.value = "";
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function openEditMovieModal(movieId) {
+  if (!isAdminAuthenticated) {
+    showAccessDeniedPopup('មុខងារកែរឿង កំណត់សម្រាប់តែ Admin ប៉ុណ្ណោះ!');
+    return;
+  }
+  const movie = movies.find(m => String(m.id) === String(movieId));
+  if (!movie) return;
+
+  editMovieUploadedPosterData = "";
+  document.getElementById('edit-movie-id').value = movie.id;
+  document.getElementById('edit-movie-title').value = movie.title || '';
+  document.getElementById('edit-movie-genre').value = movie.genre || '';
+  document.getElementById('edit-movie-episodes').value = getPostedEpisodesCount(movie);
+
+  const isVip = Number(movie.price || 0) > 0;
+  document.getElementById('edit-movie-price-type').value = isVip ? 'vip' : 'free';
+  document.getElementById('edit-movie-price').value = isVip ? Number(movie.price).toFixed(2) : '1.00';
+  toggleEditMoviePriceInput();
+
+  document.getElementById('edit-movie-poster-url').value = movie.poster || '';
+  const fileInput = document.getElementById('edit-movie-poster-file');
+  if (fileInput) fileInput.value = '';
+
+  document.getElementById('edit-movie-video').value = movie.video || '';
+  document.getElementById('edit-movie-desc').value = movie.desc || '';
+
+  openModal('edit-movie-modal');
+}
+
+function handleEditMovieSubmit(e) {
+  e.preventDefault();
+  if (!isAdminAuthenticated) return;
+
+  const movieId = document.getElementById('edit-movie-id')?.value;
+  const idx = movies.findIndex(m => String(m.id) === String(movieId));
+  if (idx === -1) return;
+
+  const title = (document.getElementById('edit-movie-title')?.value || '').trim();
+  if (!title) {
+    showToast('សូមបញ្ចូលចំណងជើងរឿង!', 'info');
+    return;
+  }
+
+  const genre = (document.getElementById('edit-movie-genre')?.value || 'វាយប្រហារ / សម្រាយរឿង').trim();
+  const epCount = Math.max(1, parseInt(document.getElementById('edit-movie-episodes')?.value || '1', 10) || 1);
+  const priceType = document.getElementById('edit-movie-price-type')?.value || 'free';
+  const price = priceType === 'vip'
+    ? Math.max(0.5, parseFloat(document.getElementById('edit-movie-price')?.value || '1') || 1)
+    : 0;
+
+  const posterUrlInput = (document.getElementById('edit-movie-poster-url')?.value || '').trim();
+  const poster = editMovieUploadedPosterData || posterUrlInput || movies[idx].poster || "https://i.ytimg.com/vi/e0L1S6aP1vs/hqdefault.jpg";
+  const video = normalizePlayableVideoUrl(document.getElementById('edit-movie-video')?.value || '');
+  const desc = (document.getElementById('edit-movie-desc')?.value || '').trim() || movies[idx].desc || '';
+
+  movies[idx] = {
+    ...movies[idx],
+    title,
+    genre,
+    episodes: `${epCount} ភាគ`,
+    episodeCount: epCount,
+    price,
+    poster,
+    video,
+    desc
+  };
+
+  saveState();
+  renderAdminTable();
+  renderMovies();
+  closeModal('edit-movie-modal');
+  showToast('បានរក្សាទុកការកែរឿងរួចរាល់!', 'success');
+}
+
+function deleteMovieById(movieId) {
+  if (!isAdminAuthenticated) {
+    showAccessDeniedPopup('មុខងារលុបរឿង កំណត់សម្រាប់តែ Admin ប៉ុណ្ណោះ!');
+    return;
+  }
+  movies = movies.filter(m => String(m.id) !== String(movieId));
+  saveState();
+  renderAdminTable();
+  renderMovies();
+  showToast('បានលុបរឿងចេញពីបញ្ជី!', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderNavbarRight();
+  updateQuickUploadButton();
+  renderHeroSlide(0);
+  renderMovies();
+  updateProfileModalUI();
+  if (window.lucide) window.lucide.createIcons();
+});
