@@ -914,3 +914,56 @@ button[aria-label="Close"] {
     border-radius: 8px !important;
   }
 }
+/* កែប្លង់ Header និង User Profile លើទូរស័ព្ទតាមសញ្ញាគូសក្នុងរូប */
+@media (max-width: 639px) {
+  /* ធ្វើឲ្យប៊ូតុង Logout នៅក្បែរ Avatar ងាយចុច និងច្បាស់ */
+  header [id*="logout" i],
+  header [id*="signout" i],
+  header [class*="logout" i],
+  header [class*="signout" i],
+  nav [id*="logout" i],
+  nav [id*="signout" i],
+  nav [class*="logout" i],
+  nav [class*="signout" i] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    line-height: 1.1 !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+  }
+
+  /* បំបែកធាតុក្នុង Profile Card ឲ្យដាច់ពីគ្នា មិនត្រួតលើគ្នា */
+  [id*="profile" i] *,
+  [class*="profile" i] * {
+    position: relative !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  [id*="profile" i] .flex,
+  [class*="profile" i] .flex {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+
+  [id*="profile" i] button,
+  [class*="profile" i] button,
+  [id*="profile" i] label,
+  [class*="profile" i] label {
+    position: relative !important;
+    float: none !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  [id*="profile" i] input[type="text"],
+  [class*="profile" i] input[type="text"] {
+    width: 100% !important;
+    margin-top: 6px !important;
+    margin-bottom: 10px !important;
+  }
+}
