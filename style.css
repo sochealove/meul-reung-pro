@@ -614,6 +614,59 @@ select {
   width: 100% !important;
 }
 
+/* Grid សម្រាប់ «រឿងដែលបានទិញ» និង «រឿង Free» ក្នុង Profile */
+#profile-purchased-list,
+#profile-free-list,
+#profile-purchased-movies,
+#profile-movies-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 10px !important;
+}
+
+@media (min-width: 768px) {
+  #profile-purchased-list,
+  #profile-free-list,
+  #profile-purchased-movies,
+  #profile-movies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+.profile-movie-card,
+#profile-purchased-list > div,
+#profile-free-list > div {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+.profile-movie-card img,
+#profile-purchased-list img,
+#profile-free-list img {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.profile-movie-card > div:last-child,
+#profile-purchased-list > div > div:last-child,
+#profile-free-list > div > div:last-child {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
 @media (max-width: 639px) {
   .glass-nav .nav-pill-motion,
   .glass-nav .btn-shimmer {
@@ -685,80 +738,4 @@ select {
   #movies-grid {
     gap: 10px !important;
   }
-}
-/* =========================================================
-   Grid សម្រាប់ «រឿងដែលអ្នកបានទិញរួច» ក្រោម User Profile
-   ========================================================= */
-#profile-purchased-movies,
-#profile-movies-grid,
-[id*="profile-purchased" i],
-[id*="purchased-movies" i] {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-  margin-top: 12px !important;
-}
-
-@media (min-width: 768px) {
-  #profile-purchased-movies,
-  #profile-movies-grid,
-  [id*="profile-purchased" i],
-  [id*="purchased-movies" i] {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-  }
-}
-
-#profile-purchased-movies > *,
-#profile-movies-grid > *,
-[id*="profile-purchased" i] > *,
-[id*="purchased-movies" i] > * {
-  min-width: 0 !important;
-  border-radius: 10px !important;
-  overflow: hidden !important;
-}
-
-#profile-purchased-movies img,
-#profile-movies-grid img,
-[id*="profile-purchased" i] img,
-[id*="purchased-movies" i] img {
-  width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-/* រៀបបញ្ជីរឿងដែលបានទិញ និងរឿង Free ក្នុង Profile ជា Grid ដូចរូបគំរូ */
-#profile-purchased-list,
-#profile-free-list {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 12px !important;
-}
-
-@media (min-width: 768px) {
-  #profile-purchased-list,
-  #profile-free-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-  }
-}
-
-#profile-purchased-list > div,
-#profile-free-list > div {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  border-radius: 10px !important;
-}
-
-#profile-purchased-list img,
-#profile-free-list img {
-  width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  object-fit: cover !important;
-  display: block !important;
 }
