@@ -686,3 +686,45 @@ select {
     gap: 10px !important;
   }
 }
+/* =========================================================
+   Grid សម្រាប់ «រឿងដែលអ្នកបានទិញរួច» ក្រោម User Profile
+   ========================================================= */
+#profile-purchased-movies,
+#profile-movies-grid,
+[id*="profile-purchased" i],
+[id*="purchased-movies" i] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+
+@media (min-width: 768px) {
+  #profile-purchased-movies,
+  #profile-movies-grid,
+  [id*="profile-purchased" i],
+  [id*="purchased-movies" i] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+#profile-purchased-movies > *,
+#profile-movies-grid > *,
+[id*="profile-purchased" i] > *,
+[id*="purchased-movies" i] > * {
+  min-width: 0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+#profile-purchased-movies img,
+#profile-movies-grid img,
+[id*="profile-purchased" i] img,
+[id*="purchased-movies" i] img {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  display: block !important;
+}
