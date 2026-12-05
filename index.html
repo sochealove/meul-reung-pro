@@ -18,14 +18,14 @@
 
   <!-- NAVBAR -->
   <header class="glass-nav sticky top-0 z-[70]">
-    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-1.5 sm:gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
       <div class="flex items-center gap-3 lg:gap-6 min-w-0">
         <div class="flex items-center gap-2 cursor-pointer group shrink-0" onclick="closePlayer(); switchView('home'); setFilter('all')">
-          <div class="nav-brand-icon w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30 shrink-0">
-            <i data-lucide="film" class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-white"></i>
+          <div class="nav-brand-icon w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center shadow-lg shadow-violet-600/30 shrink-0">
+            <i data-lucide="film" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
           </div>
           <div class="transition-transform duration-300 group-hover:translate-x-0.5 min-w-0">
-            <div class="text-[11px] sm:text-lg font-extrabold tracking-tight text-white leading-snug whitespace-nowrap">មើលរឿង Pro</div>
+            <div class="text-xs sm:text-lg font-extrabold tracking-tight text-white leading-snug whitespace-nowrap">មើលរឿង Pro</div>
             <div class="hidden sm:block text-[10px] font-semibold tracking-widest text-violet-400 uppercase mt-0.5 whitespace-nowrap">CINEMA & DRAMA</div>
           </div>
         </div>
@@ -45,7 +45,7 @@
         </nav>
       </div>
 
-      <div id="nav-right-actions" class="flex items-center gap-1 sm:gap-2.5 shrink-0"></div>
+      <div id="nav-right-actions" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0"></div>
     </div>
   </header>
 
@@ -322,7 +322,7 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL (រៀបតាមគំរូ image_29777b.png) -->
+  <!-- PROFILE MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
       <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
@@ -335,7 +335,6 @@
       </div>
 
       <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
-        <!-- ប្រអប់ប្រវត្តិរូបខាងលើដូចគំរូ -->
         <div class="rounded-2xl bg-[#18181d] border border-white/10 p-4 sm:p-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div class="flex items-start gap-3.5 min-w-0 flex-1">
@@ -359,7 +358,6 @@
               </div>
             </div>
 
-            <!-- ប្រអប់ពិន្ទុ / កាបូបលុយខាងស្តាំ -->
             <div class="rounded-2xl bg-[#241c14] border border-amber-500/35 px-4 py-3 text-center md:w-56 shrink-0 space-y-1.5">
               <div class="text-xs sm:text-sm font-extrabold text-amber-300">
                 កាបូបលុយ៖ <span id="profile-wallet-amount">$0.00</span>
@@ -390,7 +388,6 @@
           </div>
         </div>
 
-        <!-- រឿងដែលអ្នកបានទិញរួច (Grid 2 លើទូរស័ព្ទ / 3 លើកុំព្យូទ័រ) -->
         <div class="space-y-3">
           <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
             <span class="w-1 h-4 rounded-full bg-amber-400"></span>
@@ -399,7 +396,6 @@
           <div id="profile-purchased-list"></div>
         </div>
 
-        <!-- រឿងឥតគិតថ្លៃ Free (Grid 2 លើទូរស័ព្ទ / 3 លើកុំព្យូទ័រ) -->
         <div class="space-y-3">
           <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
             <span class="w-1 h-4 rounded-full bg-emerald-400"></span>
