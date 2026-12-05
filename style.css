@@ -22,15 +22,10 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* ជួរខាងលើលើទូរស័ព្ទ៖ មិនឱ្យជាន់គ្នា */
+/* លើទូរស័ព្ទ៖ លាក់ Button Admin ទាំងស្រុង ដើម្បីកុំឱ្យជាប់គ្នា */
 @media (max-width: 639px) {
-  #nav-right-actions .nav-wallet-btn {
-    display: none !important;
-  }
   #nav-right-actions .nav-admin-btn {
-    padding: 5px 8px !important;
-    font-size: 10px !important;
-    gap: 3px !important;
+    display: none !important;
   }
 }
 
@@ -66,7 +61,7 @@ body {
   }
 }
 
-/* Card Poster ទម្រង់ដូច image_29777b.png (រូបភាពធំខាងលើ + ចំណងជើងខាងក្រោម) */
+/* Card Poster ទម្រង់ដូច image_29777b.png */
 .poster-tile-card {
   width: 100% !important;
   height: auto !important;
