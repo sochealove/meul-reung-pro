@@ -125,13 +125,15 @@ body {
 
 /* Poster ក្នុង Player Modal */
 #player-top-poster {
-  width: 240px !important;
+  width: 200px !important;
   max-width: 100% !important;
   height: auto !important;
   aspect-ratio: 16 / 9 !important;
   object-fit: cover !important;
   border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   display: block !important;
+  shrink: 0 !important;
 }
 
 @keyframes modalPopIn {
