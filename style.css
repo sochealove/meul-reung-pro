@@ -140,20 +140,8 @@ select {
 .movie-card {
   border-radius: 0px !important;
   width: 100%;
-  height: 195px;
+  min-height: 0 !important;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease;
-}
-
-@media (min-width: 640px) {
-  .movie-card {
-    height: 220px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .movie-card {
-    height: 240px;
-  }
 }
 
 .movie-card:hover {
@@ -169,6 +157,18 @@ select {
 .poster-img {
   border-radius: 0px !important;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.movie-card img,
+.movies-grid img,
+.movie-grid img,
+#movies-grid img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block;
 }
 
 .btn-shimmer {
@@ -207,65 +207,6 @@ select {
 .filter-pill {
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-/* Mobile Layout Refinement */
-@media (max-width: 639px) {
-  .glass-nav .nav-pill-motion,
-  .glass-nav .btn-shimmer {
-    padding-left: 0.6rem !important;
-    padding-right: 0.6rem !important;
-    padding-top: 0.42rem !important;
-    padding-bottom: 0.42rem !important;
-    font-size: 11px !important;
-    border-radius: 9999px !important;
-  }
-
-  .hero-cta-row {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-  }
-
-  .hero-cta-row > button {
-    flex: 1 1 0% !important;
-    min-width: 0 !important;
-    padding-left: 0.6rem !important;
-    padding-right: 0.6rem !important;
-    padding-top: 0.6rem !important;
-    padding-bottom: 0.6rem !important;
-    font-size: 11px !important;
-  }
-
-  .hero-slide-box {
-    max-height: 168px !important;
-    aspect-ratio: 16 / 9 !important;
-  }
-
-  .filter-pills-wrap {
-    justify-content: center !important;
-    gap: 0.45rem !important;
-  }
-
-  .filter-pill {
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.45rem !important;
-    font-size: 11px !important;
-  }
-
-  #section-heading-text {
-    font-size: 15px !important;
-    line-height: 1.45 !important;
-  }
-
-  #movies-count-badge {
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-size: 11px !important;
-  }
 }
 
 @keyframes modalPop {
@@ -426,210 +367,10 @@ select {
 .ep-btn-motion:active {
   transform: scale(0.95);
 }
-/* កែ Card និង Poster ឲ្យមានសមាមាត្រ 16:9 ប៉ុនក្របពណ៌ក្រហម */
-.movie-card,
-.movies-grid > *,
-.movie-grid > *,
-#movies-grid > * {
-  height: auto !important;
-  min-height: 0 !important;
-}
 
-.movie-card img,
-.movies-grid img,
-.movie-grid img,
-#movies-grid img {
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  display: block;
-}
-
-/* កែគម្លាត Grid លើទូរស័ព្ទឲ្យតូចល្មម */
-@media (max-width: 640px) {
-  .movies-grid,
-  .movie-grid,
-  #movies-grid {
-    gap: 10px !important;
-  }
-}
-
-/* ១. ពង្រីក Poster ក្នុង Player/Detail Box ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
-.detail-poster,
-.player-poster,
-.movie-detail-poster,
-.poster-box img,
-[class*="poster"] img {
-  width: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  object-fit: cover !important;
-  border-radius: 10px;
-}
-
-/* ២. លាក់ផ្នែក «POSTER រឿងពេញលេញ» ដែលគូសខ្វែង */
-.poster-label,
-.poster-badge,
-.full-poster-label,
-[class*="poster-title"],
-[class*="poster-badge"] {
-  display: none !important;
-}
-
-/* ៣. ធ្វើឲ្យប៊ូតុងចុចខ្វែង (✕) មានទំហំតូចល្មម */
-.close-btn,
-.modal-close,
-.btn-close,
-[class*="close"] button,
-button[aria-label="Close"] {
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  font-size: 14px !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  border-radius: 6px !important;
-}
 /* =========================================================
-   កែ Modal លើទូរស័ព្ទ៖ ពង្រីក Poster, លាក់ Poster Badge, បង្រួមប៊ូតុង ✕
+   #player-modal Styling (Mobile & Desktop)
    ========================================================= */
-
-/* ១. ពង្រីក Poster ក្នុង Modal ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
-.modal-content img[src*="ytimg"],
-.modal-content img[src*="youtube"],
-.modal-body img,
-.detail-box img,
-.movie-detail img,
-[class*="modal"] .poster img,
-[class*="modal"] img[alt*="poster" i] {
-  width: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  object-fit: cover !important;
-  border-radius: 10px !important;
-}
-
-/* ២. លាក់ Badge / អក្សរ «POSTER រឿងពេញលេញ» */
-.modal-content .badge,
-.modal-content .tag,
-.modal-content .pill,
-.modal-content [class*="poster-label"],
-.modal-content [class*="poster-badge"],
-.modal-content [class*="full-poster"] {
-  display: none !important;
-}
-
-/* ៣. បង្រួមប៊ូតុងចុចខ្វែង (✕) ឲ្យតូចល្មម */
-.modal-content .close,
-.modal-content .close-btn,
-.modal-content .modal-close,
-.modal-content button[title*="Close" i],
-.modal-content button[aria-label*="Close" i],
-.modal-content > button:first-child,
-.modal-header > button {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  min-height: 30px !important;
-  max-width: 30px !important;
-  max-height: 30px !important;
-  font-size: 14px !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  border-radius: 8px !important;
-}
-/* ១. ពង្រីក Poster (#player-top-poster) ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
-#player-top-poster {
-  width: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  object-fit: cover !important;
-  border-radius: 10px !important;
-  display: block !important;
-}
-
-/* ២. លាក់ Badge / Label «POSTER រឿងពេញលេញ» ជុំវិញ #player-top-poster */
-#player-top-poster + *,
-*:has(> #player-top-poster) .poster-badge,
-*:has(> #player-top-poster) .poster-label,
-*:has(> #player-top-poster) [class*="poster-badge"],
-*:has(> #player-top-poster) [class*="poster-label"] {
-  display: none !important;
-}
-
-/* ៣. បង្រួមប៊ូតុងចុចខ្វែង (✕) ក្នុង Player / Modal ឲ្យតូចល្មម */
-#player-title ~ button,
-#player-title ~ [class*="close"],
-[id*="player"] button[aria-label*="Close" i],
-[id*="player"] [class*="close-btn"],
-[id*="player"] .close {
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  max-width: 28px !important;
-  max-height: 28px !important;
-  font-size: 14px !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  border-radius: 6px !important;
-}
-/* ១. ពង្រីកប្រអប់ Poster និងរូប #player-top-poster ឲ្យធំប៉ុនក្របពណ៌ក្រហម */
-#player-modal div:has(> #player-top-poster) {
-  width: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  flex-shrink: 1 !important;
-}
-
-#player-top-poster {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-}
-
-/* ២. លាក់ Badge «POSTER រឿងពេញលេញ» ក្នុង #player-modal */
-#player-modal span:has([data-lucide="image"]),
-#player-modal .rounded-full.bg-violet-600\/35 {
-  display: none !important;
-}
-
-/* ៣. បង្រួមប៊ូតុងចុចខ្វែង (✕) ក្នុង #player-modal ឲ្យតូចល្មម */
-#player-modal button[aria-label*="Close" i],
-#player-modal button[title*="Close" i],
-#player-modal [class*="close"] {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  min-height: 30px !important;
-  max-width: 30px !important;
-  max-height: 30px !important;
-  font-size: 14px !important;
-  padding: 0 !important;
-  line-height: 1 !important;
-  border-radius: 8px !important;
-}
-/* លាក់ Subtitle និង Description ក្នុង Player Modal តែលើទូរស័ព្ទ (កុំព្យូទ័រឃើញធម្មតា) */
-@media (max-width: 639px) {
-  #player-modal #player-subtitle,
-  #player-modal #player-movie-desc {
-    display: none !important;
-  }
-}
-/* =========================================================
-   កូដ CSS ពេញលេញសម្រាប់ #player-modal (Mobile + Desktop)
-   ========================================================= */
-
-/* ១. រៀប Layout ផ្នែកខាងលើនៃ #player-modal ឲ្យស្អាតទាំង Mobile និង Desktop */
 #player-modal .poster-glint .flex.flex-col.sm\:flex-row {
   flex-direction: column !important;
   align-items: stretch !important;
@@ -641,15 +382,28 @@ button[aria-label="Close"] {
   width: 100% !important;
 }
 
-/* ២. ពង្រីក Poster (#player-top-poster) 16:9 និងសម្អាត Badge/Overlay */
 #player-modal div:has(> #player-top-poster) {
   position: relative !important;
-  width: 100% !important;
-  max-width: 100% !important;
+  width: 82% !important;
+  max-width: 440px !important;
   aspect-ratio: 16 / 9 !important;
   height: auto !important;
-  flex-shrink: 1 !important;
+  margin: 0 auto !important;
+  flex-shrink: 0 !important;
   overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+@media (min-width: 640px) {
+  #player-modal .poster-glint div:has(> #player-top-poster),
+  #player-modal div:has(> #player-top-poster) {
+    width: 380px !important;
+    max-width: 380px !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    flex: 0 0 auto !important;
+  }
 }
 
 #player-top-poster {
@@ -658,7 +412,6 @@ button[aria-label="Close"] {
   max-width: 100% !important;
   aspect-ratio: 16 / 9 !important;
   object-fit: cover !important;
-  border-radius: 10px !important;
   display: block !important;
 }
 
@@ -671,7 +424,30 @@ button[aria-label="Close"] {
   display: none !important;
 }
 
-/* ៣. លាក់ Subtitle និង Description តែលើទូរស័ព្ទ (លើកុំព្យូទ័រឃើញធម្មតា) */
+#player-modal .poster-glint [class*="text-left"],
+#player-modal .poster-glint .space-y-2,
+#player-modal .poster-glint .min-w-0.space-y-2,
+#player-modal #player-title,
+#player-modal #player-subtitle,
+#player-modal #player-movie-desc {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100% !important;
+}
+
+#player-modal #player-title {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+
+@media (min-width: 640px) {
+  #player-modal #player-title {
+    font-size: 17px !important;
+    line-height: 1.4 !important;
+  }
+}
+
 @media (max-width: 639px) {
   #player-modal #player-subtitle,
   #player-modal #player-movie-desc {
@@ -687,7 +463,6 @@ button[aria-label="Close"] {
   }
 }
 
-/* ៤. ដាក់ Like, ឲ្យបេះដូង, និង Share ទន្ទឹមគ្នាទាំង ៣ ក្នុងជួរតែមួយ និងតូចស្អាត */
 #player-modal .flex.flex-wrap.items-center.gap-2,
 #player-modal .flex.flex-wrap.items-center.gap-2.sm\:gap-3,
 #player-modal .flex.items-center.flex-wrap:has(button) {
@@ -728,7 +503,6 @@ button[aria-label="Close"] {
   height: 14px !important;
 }
 
-/* ៥. បង្រួមប៊ូតុងចុចខ្វែង (✕) ក្នុង #player-modal ឲ្យតូច និងស្អាត */
 #player-modal button[aria-label*="Close" i],
 #player-modal button[title*="Close" i],
 #player-modal [id*="close-player" i],
@@ -750,285 +524,83 @@ button[aria-label="Close"] {
   justify-content: center !important;
 }
 
+#player-modal .poster-glint button[aria-label*="Close" i],
+#player-modal .poster-glint button[title*="Close" i],
+#player-modal .poster-glint [id*="close" i],
+#player-modal .poster-glint .close-btn,
+#player-modal .poster-glint .modal-close {
+  margin: 10px auto 0 auto !important;
+}
+
 #player-modal button[aria-label*="Close" i] svg,
 #player-modal button[title*="Close" i] svg,
 #player-modal [id*="close" i] svg {
   width: 14px !important;
   height: 14px !important;
 }
-/* បង្រួម Poster (#player-top-poster) ឲ្យតូចល្មមនៅកណ្ដាល (ទាំង Mobile និង Desktop) */
-#player-modal div:has(> #player-top-poster) {
-  width: 72% !important;
-  max-width: 340px !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  margin: 0 auto !important;
-  flex-shrink: 0 !important;
-  overflow: hidden !important;
-  border-radius: 10px !important;
+
+/* =========================================================
+   #profile-modal & Mobile Layout Refinement
+   ========================================================= */
+#profile-modal.hidden {
+  display: none !important;
 }
 
-#player-top-poster {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-/* បង្រួមចំណងជើងរឿង (#player-title) ឲ្យតូចល្មមស្អាត */
-#player-modal #player-title {
-  font-size: 15px !important;
-  line-height: 1.35 !important;
-}
-
-@media (min-width: 640px) {
-  #player-modal #player-title {
-    font-size: 17px !important;
-    line-height: 1.4 !important;
-  }
-}
-/* បង្រួម Poster (#player-top-poster) លើកុំព្យូទ័រឲ្យតូចជាងមុនបន្តិច (280px) */
-@media (min-width: 640px) {
-  #player-modal .poster-glint div:has(> #player-top-poster),
-  #player-modal div:has(> #player-top-poster) {
-    width: 280px !important;
-    max-width: 280px !important;
-    aspect-ratio: 16 / 9 !important;
-    height: auto !important;
-    margin: 0 auto !important;
-    flex: 0 0 auto !important;
-    overflow: hidden !important;
-    border-radius: 10px !important;
-  }
-
-  #player-modal #player-top-poster {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    aspect-ratio: 16 / 9 !important;
-    object-fit: cover !important;
-    display: block !important;
-  }
-}
-/* ១. ពង្រីក Poster (#player-top-poster) ឲ្យធំជាងមុនបន្តិច និងស្អាត */
-#player-modal div:has(> #player-top-poster) {
-  width: 82% !important;
-  max-width: 440px !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  margin: 0 auto !important;
-  flex-shrink: 0 !important;
-  overflow: hidden !important;
-  border-radius: 10px !important;
-}
-
-@media (min-width: 640px) {
-  #player-modal .poster-glint div:has(> #player-top-poster),
-  #player-modal div:has(> #player-top-poster) {
-    width: 380px !important;
-    max-width: 380px !important;
-    aspect-ratio: 16 / 9 !important;
-    height: auto !important;
-    margin: 0 auto !important;
-    flex: 0 0 auto !important;
-  }
-}
-
-#player-top-poster {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-/* ២. ដាក់អក្សរចំណងជើង និងព័ត៌មានរឿងក្នុង #player-modal ឲ្យនៅកណ្ដាល */
-#player-modal .poster-glint .min-w-0.space-y-2,
-#player-modal #player-title,
-#player-modal #player-subtitle,
-#player-modal #player-movie-desc {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-/* ដាក់អក្សរចំណងជើង ព័ត៌មានរឿង និងប៊ូតុង ✕ ឲ្យនៅកណ្ដាលជួរ */
-#player-modal .poster-glint [class*="text-left"],
-#player-modal .poster-glint .space-y-2,
-#player-modal #player-title,
-#player-modal #player-subtitle,
-#player-modal #player-movie-desc {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  width: 100% !important;
-}
-
-/* ដាក់ប៊ូតុង ✕ ឲ្យនៅកណ្ដាលក្រោមអក្សរ */
-#player-modal .poster-glint button[aria-label*="Close" i],
-#player-modal .poster-glint button[title*="Close" i],
-#player-modal .poster-glint [id*="close" i],
-#player-modal .poster-glint .close-btn,
-#player-modal .poster-glint .modal-close {
-  display: flex !important;
-  margin: 10px auto 0 auto !important;
-}
-/* លាក់ប៊ូតុង Admin តែលើទូរស័ព្ទ (កុំព្យូទ័រឃើញធម្មតា) */
-@media (max-width: 639px) {
-  header button:has([data-lucide="shield-check"]),
-  header button:has([data-lucide="shield"]),
-  header [id*="admin" i],
-  header [class*="admin" i],
-  nav button[id*="admin" i],
-  nav button[class*="admin" i] {
-    display: none !important;
-  }
-
-  /* រៀបប្លង់ User Profile លើទូរស័ព្ទឲ្យជិតគ្នា ស្អាត និងបង្ហាញប៊ូតុង LogOut ច្បាស់ */
-  [id*="profile" i] .flex,
-  [id*="profile" i] .space-y-4,
-  [id*="profile" i] .space-y-6,
-  [class*="profile" i] .flex,
-  [class*="profile" i] .space-y-4,
-  [class*="profile" i] .space-y-6 {
-    gap: 8px !important;
-  }
-
-  [id*="profile" i] button[id*="logout" i],
-  [id*="profile" i] button[id*="signout" i],
-  [id*="profile" i] button[class*="logout" i],
-  [id*="profile" i] button[class*="signout" i],
-  [class*="profile" i] button[id*="logout" i],
-  [class*="profile" i] button[id*="signout" i],
-  button[onclick*="logout" i],
-  button[onclick*="signOut" i] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    margin-top: 8px !important;
-    padding: 8px 12px !important;
-    font-size: 13px !important;
-    border-radius: 8px !important;
-  }
-}
-/* កែប្លង់ Header និង User Profile លើទូរស័ព្ទតាមសញ្ញាគូសក្នុងរូប */
-@media (max-width: 639px) {
-  /* ធ្វើឲ្យប៊ូតុង Logout នៅក្បែរ Avatar ងាយចុច និងច្បាស់ */
-  header [id*="logout" i],
-  header [id*="signout" i],
-  header [class*="logout" i],
-  header [class*="signout" i],
-  nav [id*="logout" i],
-  nav [id*="signout" i],
-  nav [class*="logout" i],
-  nav [class*="signout" i] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 4px 8px !important;
-    font-size: 11px !important;
-    line-height: 1.1 !important;
-    border-radius: 6px !important;
-    white-space: nowrap !important;
-  }
-
-  /* បំបែកធាតុក្នុង Profile Card ឲ្យដាច់ពីគ្នា មិនត្រួតលើគ្នា */
-  [id*="profile" i] *,
-  [class*="profile" i] * {
-    position: relative !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  [id*="profile" i] .flex,
-  [class*="profile" i] .flex {
-    flex-wrap: wrap !important;
-    gap: 10px !important;
-    align-items: center !important;
-  }
-
-  [id*="profile" i] button,
-  [class*="profile" i] button,
-  [id*="profile" i] label,
-  [class*="profile" i] label {
-    position: relative !important;
-    float: none !important;
-    margin-top: 6px !important;
-    margin-bottom: 6px !important;
-  }
-
-  [id*="profile" i] input[type="text"],
-  [class*="profile" i] input[type="text"] {
-    width: 100% !important;
-    margin-top: 6px !important;
-    margin-bottom: 10px !important;
-  }
-}
-/* កែបញ្ហាផ្ទាំង Profile ទទេ និងប៊ូតុងចាកចេញរុញទៅលើ */
-[id*="profile" i],
-[class*="profile" i] {
-  position: relative;
-}
-
-[id*="profile" i] *,
-[class*="profile" i] * {
-  position: static;
-  float: none;
-}
-
-/* ទប់កុំឲ្យ modal / card profile ធ្លាក់ទទេ ឬរុញធាតុចេញក្រៅស៊ុម */
-[id*="profile-modal" i],
-[class*="profile-modal" i],
-[id*="profile-view" i],
-[class*="profile-view" i] {
-  overflow-y: auto !important;
-  max-height: 90vh !important;
-}
-
-/* រៀបប៊ូតុងចាកចេញឲ្យនៅក្នុងប្លង់ធម្មតា មិនរុញផុតទៅខាងលើ */
-button[id*="logout" i],
-button[id*="signout" i],
-button[class*="logout" i],
-button[class*="signout" i],
-button[onclick*="logout" i],
-button[onclick*="signOut" i] {
-  position: static !important;
-  margin-top: 12px !important;
-}
-/* ស្ដារ #profile-modal ឲ្យគ្របពេញអេក្រង់ និង Scroll បានស្អាត */
-#profile-modal {
+#profile-modal:not(.hidden) {
   position: fixed !important;
   inset: 0 !important;
-  z-index: 60 !important;
+  z-index: 70 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   padding: 12px !important;
 }
 
-#profile-modal > div {
+#profile-modal:not(.hidden) > .animate-modal,
+#profile-modal:not(.hidden) > div {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 768px !important;
   max-height: 90vh !important;
-  overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow: hidden !important;
 }
 
-#profile-modal .overflow-y-auto {
+#profile-modal:not(.hidden) > div > div:first-child {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+#profile-modal:not(.hidden) .overflow-y-auto {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
   flex: 1 1 auto !important;
   overflow-y: auto !important;
-  padding: 16px !important;
-  gap: 14px !important;
+  -webkit-overflow-scrolling: touch !important;
+  min-height: 0 !important;
 }
 
-/* រៀបប៊ូតុង «ចាកចេញ» និងប៊ូតុងក្នុង #profile-modal ឲ្យស្អាត មិនបៀតគ្នា */
 #profile-modal button[onclick*="logoutUser" i] {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
   padding: 6px 12px !important;
-  border-radius: 10px !important;
   font-size: 12px !important;
+  border-radius: 10px !important;
   white-space: nowrap !important;
 }
 
@@ -1040,4 +612,77 @@ button[onclick*="signOut" i] {
 
 #profile-modal form input {
   width: 100% !important;
+}
+
+@media (max-width: 639px) {
+  .glass-nav .nav-pill-motion,
+  .glass-nav .btn-shimmer {
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+    padding-top: 0.42rem !important;
+    padding-bottom: 0.42rem !important;
+    font-size: 11px !important;
+    border-radius: 9999px !important;
+  }
+
+  header button[onclick*="admin" i],
+  header a[href*="admin" i],
+  header [id*="admin-btn" i],
+  header [id*="adminBtn" i],
+  nav button[onclick*="admin" i],
+  nav a[href*="admin" i] {
+    display: none !important;
+  }
+
+  .hero-cta-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  .hero-cta-row > button {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.6rem !important;
+    font-size: 11px !important;
+  }
+
+  .hero-slide-box {
+    max-height: 168px !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .filter-pills-wrap {
+    justify-content: center !important;
+    gap: 0.45rem !important;
+  }
+
+  .filter-pill {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+    font-size: 11px !important;
+  }
+
+  #section-heading-text {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+
+  #movies-count-badge {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 11px !important;
+  }
+
+  .movies-grid,
+  .movie-grid,
+  #movies-grid {
+    gap: 10px !important;
+  }
 }
