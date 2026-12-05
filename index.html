@@ -259,7 +259,7 @@
         </div>
         <div>
           <h1 class="text-xl font-bold text-white">ផ្ទាំងគ្រប់គ្រង Admin</h1>
-          <p class="text-xs text-zinc-400">Upload រឿងថ្មី កែសម្រួល និងគ្រប់គ្រងបញ្ជីរឿង</p>
+          <p class="text-xs text-zinc-400">Upload រឿងថ្មី ភាគបន្ទាប់ រឿង AI 18+ និងគ្រប់គ្រងបញ្ជីរឿង</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -284,6 +284,7 @@
           <thead>
             <tr class="bg-zinc-900/90 text-zinc-400 text-xs uppercase border-b border-zinc-800">
               <th class="py-3.5 px-5">រឿង</th>
+              <th class="py-3.5 px-5">ប្រភេទ</th>
               <th class="py-3.5 px-5">ភាគ</th>
               <th class="py-3.5 px-5">តម្លៃ</th>
               <th class="py-3.5 px-5 text-right">សកម្មភាព</th>
@@ -439,7 +440,7 @@
   </div>
 
   <!-- BANK SCAN MODAL -->
-  <div id="bank-scan-modal" class="fixed inset-0 z-[65] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
+  <div id="bank-scan-modal" class="fixed inset-0 z-[85] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
     <div class="animate-modal glass-card w-full max-w-md rounded-3xl p-6 border border-sky-500/35 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div class="flex items-center gap-2.5">
@@ -448,7 +449,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-white">ស្កេនបង់ប្រាក់បញ្ចូលលុយ</h3>
-            <p class="text-[11px] text-zinc-400">ABA / ACLEDA</p>
+            <p id="bank-modal-movie-hint" class="text-[11px] text-amber-300">ABA / ACLEDA</p>
           </div>
         </div>
         <button onclick="closeModal('bank-scan-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
@@ -583,7 +584,7 @@
     </div>
   </div>
 
-  <!-- UPLOAD NEW MOVIE MODAL -->
+  <!-- UPLOAD NEW MOVIE MODAL (មានកន្លែង Post រឿង AI 18+ និង Link ភាគបន្ទាប់) -->
   <div id="upload-movie-modal" class="fixed inset-0 z-[72] hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-violet-500/40 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -593,7 +594,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-white">Upload រឿងថ្មី</h3>
-            <p class="text-[11px] text-zinc-400">បញ្ចូលព័ត៌មានរឿង និងរក្សាទុកក្នុងបញ្ជី</p>
+            <p class="text-[11px] text-zinc-400">បញ្ចូលព័ត៌មានរឿង និង Link ភាគបន្ទាប់</p>
           </div>
         </div>
         <button type="button" onclick="closeModal('upload-movie-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
@@ -615,13 +616,21 @@
               class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
           </div>
           <div>
-            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំនួនភាគ</label>
-            <input id="new-movie-episodes" type="number" min="1" max="500" value="1"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទផ្នែក Post</label>
+            <select id="new-movie-category"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+              <option value="standard">រឿងទូទៅ (All / Free / VIP)</option>
+              <option value="ai18">រឿង AI 18+ និយាយខ្មែរ</option>
+            </select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំនួនភាគ</label>
+            <input id="new-movie-episodes" type="number" min="1" max="500" value="1"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          </div>
           <div>
             <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទតម្លៃ</label>
             <select id="new-movie-price-type" onchange="toggleNewMoviePriceInput()"
@@ -630,11 +639,12 @@
               <option value="vip">រឿងគិតថ្លៃ (VIP)</option>
             </select>
           </div>
-          <div id="new-movie-price-wrap" class="hidden">
-            <label class="block text-zinc-300 mb-1 text-xs font-semibold">តម្លៃ (USD)</label>
-            <input id="new-movie-price" type="number" step="0.50" min="0.50" value="1.00"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
-          </div>
+        </div>
+
+        <div id="new-movie-price-wrap" class="hidden">
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">តម្លៃ (USD)</label>
+          <input id="new-movie-price" type="number" step="0.50" min="0.50" value="1.00"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
         </div>
 
         <div class="space-y-1.5">
@@ -646,9 +656,15 @@
         </div>
 
         <div>
-          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link វីដេអូ (YouTube Embed / MP4)</label>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link វីដេអូ ភាគទី 1 (YouTube Embed / MP4)</label>
           <input id="new-movie-video" type="url" placeholder="https://www.youtube.com/embed/..."
             class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link ភាគបន្ទាប់ (១ Link ក្នុង ១ បន្ទាត់ ដាក់ពីភាគ ២ ឡើងទៅ)</label>
+          <textarea id="new-movie-next-episodes" rows="2" placeholder="https://www.youtube.com/embed/ភាគ២&#10;https://www.youtube.com/embed/ភាគ៣"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
         </div>
 
         <div>
@@ -669,7 +685,7 @@
     </div>
   </div>
 
-  <!-- EDIT MOVIE MODAL -->
+  <!-- EDIT MOVIE MODAL (មានកន្លែងកែ Link ភាគបន្ទាប់ និងប្រភេទរឿង AI 18+) -->
   <div id="edit-movie-modal" class="fixed inset-0 z-[73] hidden bg-black/85 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="animate-modal glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-amber-500/40 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -678,8 +694,8 @@
             <i data-lucide="pencil" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-white">កែព័ត៌មានរឿង</h3>
-            <p class="text-[11px] text-zinc-400">កែសម្រួល និងរក្សាទុកការផ្លាស់ប្តូរ</p>
+            <h3 class="text-base font-bold text-white">កែព័ត៌មានរឿង និង Upload ភាគបន្ទាប់</h3>
+            <p class="text-[11px] text-zinc-400">កែសម្រួល និងបន្ថែម Link ភាគបន្ទាប់</p>
           </div>
         </div>
         <button type="button" onclick="closeModal('edit-movie-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
@@ -702,13 +718,21 @@
               class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
           </div>
           <div>
-            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំនួនភាគ</label>
-            <input id="edit-movie-episodes" type="number" min="1" max="500"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទផ្នែក Post</label>
+            <select id="edit-movie-category"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+              <option value="standard">រឿងទូទៅ (All / Free / VIP)</option>
+              <option value="ai18">រឿង AI 18+ និយាយខ្មែរ</option>
+            </select>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-300 mb-1 text-xs font-semibold">ចំនួនភាគ</label>
+            <input id="edit-movie-episodes" type="number" min="1" max="500"
+              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          </div>
           <div>
             <label class="block text-zinc-300 mb-1 text-xs font-semibold">ប្រភេទតម្លៃ</label>
             <select id="edit-movie-price-type" onchange="toggleEditMoviePriceInput()"
@@ -717,11 +741,12 @@
               <option value="vip">រឿងគិតថ្លៃ (VIP)</option>
             </select>
           </div>
-          <div id="edit-movie-price-wrap" class="hidden">
-            <label class="block text-zinc-300 mb-1 text-xs font-semibold">តម្លៃ (USD)</label>
-            <input id="edit-movie-price" type="number" step="0.50" min="0.50" value="1.00"
-              class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
-          </div>
+        </div>
+
+        <div id="edit-movie-price-wrap" class="hidden">
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">តម្លៃ (USD)</label>
+          <input id="edit-movie-price" type="number" step="0.50" min="0.50" value="1.00"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
         </div>
 
         <div class="space-y-1.5">
@@ -733,9 +758,15 @@
         </div>
 
         <div>
-          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link វីដេអូ (YouTube Embed / MP4)</label>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link វីដេអូ ភាគទី 1 (YouTube Embed / MP4)</label>
           <input id="edit-movie-video" type="text"
             class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1 text-xs font-semibold">Link ភាគបន្ទាប់ (១ Link ក្នុង ១ បន្ទាត់)</label>
+          <textarea id="edit-movie-next-episodes" rows="3" placeholder="https://www.youtube.com/embed/ភាគ២&#10;https://www.youtube.com/embed/ភាគ៣"
+            class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none"></textarea>
         </div>
 
         <div>
