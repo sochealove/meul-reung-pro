@@ -29,54 +29,72 @@ body {
   }
 }
 
-/* Grid Poster រឿងនៅទំព័រដើម៖ 2 ជួរលើទូរស័ព្ទ / 3 ជួរលើកុំព្យូទ័រ */
+/* Grid Poster រឿងនៅទំព័រដើម៖ 2 ជួរលើទូរស័ព្ទ / 4 ជួរលើកុំព្យូទ័រ */
 #movies-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  align-items: start !important;
+  align-items: stretch !important;
 }
 
 @media (min-width: 768px) {
   #movies-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 18px !important;
+    gap: 16px !important;
   }
 }
 
-/* Grid រឿងក្នុង Profile Modal៖ 2 ជួរលើទូរស័ព្ទ / 3 ជួរលើកុំព្យូទ័រ */
+@media (min-width: 1024px) {
+  #movies-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+/* Grid រឿងក្នុង Profile Modal៖ 2 ជួរលើទូរស័ព្ទ / 4 ជួរលើកុំព្យូទ័រ */
 #profile-purchased-list,
 #profile-free-list {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px !important;
-  align-items: start !important;
+  align-items: stretch !important;
 }
 
 @media (min-width: 768px) {
   #profile-purchased-list,
   #profile-free-list {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px !important;
+    gap: 14px !important;
   }
 }
 
-/* Card Poster ទម្រង់ដូច image_29777b.png */
+@media (min-width: 1024px) {
+  #profile-purchased-list,
+  #profile-free-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+/* Card Poster មាន Border ក្រឡាច្បាស់ ស្មើគ្នាគ្រប់ប្រអប់ */
 .poster-tile-card {
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
+  justify-content: space-between !important;
   overflow: hidden !important;
   border-radius: 12px !important;
-  background: #18181d !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  transition: transform 0.2s ease, border-color 0.2s ease !important;
+  background: #141419 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .poster-tile-card:hover {
   transform: translateY(-2px) !important;
-  border-color: rgba(139, 92, 246, 0.55) !important;
+  border-color: rgba(167, 139, 250, 0.75) !important;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.25) !important;
 }
 
 .poster-tile-card img.poster-img {
@@ -88,6 +106,7 @@ body {
   display: block !important;
   opacity: 1 !important;
   visibility: visible !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 .poster-tile-title {
@@ -95,10 +114,13 @@ body {
   font-size: 12px !important;
   font-weight: 700 !important;
   color: #f4f4f5 !important;
-  white-space: nowrap !important;
+  line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
   overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  background: #18181d !important;
+  background: #18181e !important;
+  flex: 1 1 auto !important;
 }
 
 /* Poster ក្នុង Player Modal */
