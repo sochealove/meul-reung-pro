@@ -171,7 +171,7 @@
     </section>
   </main>
 
-  <!-- CENTER POPUP: ACCESS DENIED -->
+  <!-- ACCESS DENIED MODAL -->
   <div id="access-denied-modal" class="fixed inset-0 z-[80] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
     <div id="access-denied-card" class="glass-card w-full max-w-md rounded-3xl p-7 border border-rose-500/45 text-center space-y-5 shadow-2xl shadow-rose-950/50">
       <div class="mx-auto w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center animate-pulse-ring">
@@ -189,7 +189,7 @@
     </div>
   </div>
 
-  <!-- AGE 18+ VERIFICATION MODAL -->
+  <!-- AGE 18+ MODAL -->
   <div id="age18-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
     <div class="animate-modal glass-card w-full max-w-md rounded-3xl p-6 border border-rose-500/40 space-y-5">
       <div class="flex items-center justify-between">
@@ -212,7 +212,6 @@
             class="w-full bg-zinc-900 border border-zinc-700 focus:border-rose-500 rounded-xl px-4 py-3 text-sm text-white outline-none" />
           <p class="text-[11px] text-zinc-400 mt-1.5">ប្រសិនបើអាយុ ១៧ ចុះក្រោម នឹងមិនអនុញ្ញាតឱ្យចូលទំព័រនេះទេ។</p>
         </div>
-
         <button type="submit" class="btn-shimmer w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold text-sm">
           បញ្ជាក់អាយុ និងចូលមើល
         </button>
@@ -220,7 +219,7 @@
     </div>
   </div>
 
-  <!-- ADMIN DASHBOARD VIEW -->
+  <!-- ADMIN VIEW -->
   <section id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-section">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 rounded-3xl border border-amber-500/20">
       <div class="flex items-center gap-4">
@@ -228,15 +227,11 @@
           <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold text-white">ផ្ទាំងគ្រប់គ្រង Admin (Upload រឿងថ្មី & បន្ថែមភាគ)</h1>
-          <p class="text-xs text-zinc-400">ចុច «+ បន្ថែមភាគ» ដើម្បីបញ្ចូលភាគបន្ត (១->៥០) ក្នុងរឿងដដែល • ចុច «+ Upload រឿងថ្មី» ដើម្បីបង្កើតរឿងថ្មី ១ ទៀត</p>
+          <h1 class="text-xl font-bold text-white">ផ្ទាំងគ្រប់គ្រង Admin</h1>
+          <p class="text-xs text-zinc-400">គ្រប់គ្រងបញ្ជីរឿង និងមើលវីដេអូ</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="openMovieFormModal()" class="btn-shimmer px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-          <span>+ Upload រឿងថ្មី</span>
-        </button>
         <button onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
           <i data-lucide="lock" class="w-4 h-4"></i>
           <span>ចាកចេញពី Admin</span>
@@ -249,17 +244,13 @@
     </div>
 
     <div class="glass-card rounded-3xl overflow-hidden border border-zinc-800">
-      <div class="p-5 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-white">បញ្ជីរឿងក្នុងប្រព័ន្ធ (ចុច «+ បន្ថែមភាគ» ដើម្បីបញ្ចូលភាគបន្តរហូតគ្រប់ ៥០ ភាគ)</h2>
-        <button onclick="resetDemoData()" class="text-xs text-zinc-400 hover:text-rose-400 underline">ស្តារទិន្នន័យដើមឡើងវិញ</button>
-      </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-zinc-900/90 text-zinc-400 text-xs uppercase border-b border-zinc-800">
-              <th class="py-3.5 px-5">Poster & រឿង</th>
-              <th class="py-3.5 px-5">ប្រភេទ & ភាគដែលមាន</th>
-              <th class="py-3.5 px-5">តម្លៃកញ្ចប់</th>
+              <th class="py-3.5 px-5">រឿង</th>
+              <th class="py-3.5 px-5">ភាគ</th>
+              <th class="py-3.5 px-5">តម្លៃ</th>
               <th class="py-3.5 px-5 text-right">សកម្មភាព</th>
             </tr>
           </thead>
@@ -269,52 +260,7 @@
     </div>
   </section>
 
-  <!-- MODAL: ADD EPISODE(S) TO EXISTING MOVIE (1 -> 50 EPISODES) -->
-  <div id="add-episode-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
-    <div class="animate-modal glass-card w-full max-w-lg rounded-3xl p-6 border border-sky-500/40 space-y-5 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-        <div>
-          <h3 class="text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="list-plus" class="w-5 h-5 text-sky-400"></i>
-            <span>បន្ថែមភាគចូលរឿងដែលមានស្រាប់</span>
-          </h3>
-          <p id="add-ep-movie-info" class="text-xs text-sky-300 mt-0.5"></p>
-        </div>
-        <button onclick="closeModal('add-episode-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form onsubmit="saveNewEpisodeToMovie(event)" class="space-y-4 text-sm">
-        <input type="hidden" id="add-ep-target-movie-id" value="" />
-
-        <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2">
-          <label class="block text-xs font-bold text-emerald-300">ជម្រើសទី ១៖ Upload វីដេអូភាគបន្ទាប់ពី Computer</label>
-          <input id="add-ep-video-file" type="file" accept="video/*" onchange="handleAddEpVideoSelect(event)"
-            class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-zinc-950 hover:file:bg-emerald-500 cursor-pointer" />
-          <p id="add-ep-video-status" class="text-[11px] text-zinc-400"></p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-2">
-          <label class="block text-xs font-bold text-sky-300">ជម្រើសទី ២៖ ដាក់ Link វីដេអូភាគថ្មី (១ បន្ទាត់ = ១ ភាគ)</label>
-          <textarea id="add-ep-urls-input" rows="4" placeholder="ដាក់ Link វីដេអូភាគបន្ទាប់ (១ បន្ទាត់ = ១ ភាគ)..."
-            class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-zinc-300 outline-none"></textarea>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex items-center justify-between gap-3">
-          <label class="text-xs font-bold text-zinc-200">ឬ កំណត់ចំនួនភាគសរុបរបស់រឿង (ឧ. 50):</label>
-          <input id="add-ep-total-count-input" type="number" min="1" max="500"
-            class="w-24 bg-zinc-950 border border-zinc-700 focus:border-sky-500 rounded-xl px-3 py-1.5 text-xs text-white font-bold text-center outline-none" />
-        </div>
-
-        <button type="submit" class="btn-shimmer w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold">
-          រក្សាទុកភាគចូលរឿងនេះ (រក្សា Poster តែ ១ ដដែល)
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 2: AUTH MODAL -->
+  <!-- AUTH MODAL -->
   <div id="auth-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
     <div class="animate-modal glass-card w-full max-w-md rounded-3xl p-6 border border-violet-500/35 space-y-5">
       <div class="flex items-center justify-between">
@@ -324,7 +270,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-white">គណនីសមាជិក (Gmail)</h3>
-            <p id="auth-subtitle" class="text-[11px] text-zinc-400">ចូលគណនី ឬចុះឈ្មោះជាមួយ Gmail (កាបូបលុយចាប់ផ្តើម $0.00)</p>
+            <p id="auth-subtitle" class="text-[11px] text-zinc-400">ចូលគណនី ឬចុះឈ្មោះជាមួយ Gmail</p>
           </div>
         </div>
         <button onclick="closeAuthModal()" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
@@ -376,7 +322,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: PROFILE WITH WALLET & MOVIES BELOW -->
+  <!-- PROFILE MODAL -->
   <div id="profile-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="animate-modal glass-card w-full max-w-3xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[90vh] flex flex-col">
       <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/80">
@@ -412,7 +358,7 @@
                   class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
               </div>
               <div>
-                <label class="block text-zinc-300 mb-1 text-xs font-medium">ប្តូររូបភាព Profile (Upload ពី Computer)</label>
+                <label class="block text-zinc-300 mb-1 text-xs font-medium">ប្តូររូបភាព Profile</label>
                 <input id="edit-profile-avatar-file" type="file" accept="image/*" onchange="handleProfileAvatarSelect(event)"
                   class="block w-full text-xs text-zinc-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer" />
               </div>
@@ -439,7 +385,7 @@
           </button>
         </div>
 
-        <!-- រឿងដែលបានទិញរួច (Grid 2 ជួរលើទូរស័ព្ទ / 3 ជួរលើកុំព្យូទ័រ) -->
+        <!-- រឿងដែលបានទិញរួច -->
         <div class="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 space-y-3">
           <h4 class="text-sm font-bold text-sky-400 flex items-center gap-2">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -448,7 +394,7 @@
           <div id="profile-purchased-list"></div>
         </div>
 
-        <!-- រឿងឥតគិតថ្លៃ Free (Grid 2 ជួរលើទូរស័ព្ទ / 3 ជួរលើកុំព្យូទ័រ) -->
+        <!-- រឿងឥតគិតថ្លៃ Free -->
         <div class="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 space-y-3">
           <h4 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
             <i data-lucide="gift" class="w-4 h-4"></i>
@@ -459,3 +405,143 @@
       </div>
     </div>
   </div>
+
+  <!-- BANK SCAN MODAL -->
+  <div id="bank-scan-modal" class="fixed inset-0 z-[65] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
+    <div class="animate-modal glass-card w-full max-w-md rounded-3xl p-6 border border-sky-500/35 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">ស្កេនបង់ប្រាក់បញ្ចូលលុយ</h3>
+            <p class="text-[11px] text-zinc-400">ABA / ACLEDA</p>
+          </div>
+        </div>
+        <button onclick="closeModal('bank-scan-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="bank-btn-aba" onclick="selectBankMethod('ABA')" class="py-2 px-3 rounded-xl text-xs font-extrabold border bg-sky-600 text-white border-sky-400 transition">ABA Bank</button>
+        <button type="button" id="bank-btn-acleda" onclick="selectBankMethod('ACLEDA')" class="py-2 px-3 rounded-xl text-xs font-extrabold border bg-zinc-900 text-amber-300 border-zinc-700 hover:border-amber-500/50 transition">ACLEDA</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" onclick="setTopupAmount(1)" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white">$1</button>
+        <button type="button" onclick="setTopupAmount(5)" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white">$5</button>
+        <button type="button" onclick="setTopupAmount(10)" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white">$10</button>
+        <button type="button" onclick="setTopupAmount(20)" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white">$20</button>
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-300 mb-1">ចំនួនទឹកប្រាក់ (USD)</label>
+        <input id="topup-amount-input" type="number" step="0.50" min="0.50" value="5" oninput="updateBankQrPreview()"
+          class="w-full bg-zinc-950 border border-zinc-700 focus:border-sky-500 rounded-xl px-4 py-2.5 text-sm text-white font-bold outline-none" />
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-center space-y-2">
+        <div id="bank-qr-label" class="text-xs font-extrabold text-sky-300">ABA • $5.00</div>
+        <img id="bank-qr-image" src="./aba-qr.jpg" alt="Bank QR" class="w-44 h-44 mx-auto rounded-xl object-contain bg-white p-2" />
+        <p id="bank-account-info" class="text-[11px] text-zinc-400"></p>
+      </div>
+
+      <div id="admin-qr-upload-wrapper" class="hidden p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+        <label class="block text-[11px] font-bold text-amber-300">Admin: ប្តូររូប QR Code</label>
+        <input type="file" accept="image/*" onchange="handleCustomQrFileUpload(event)" class="block w-full text-xs text-zinc-300" />
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-300 mb-1">ភ្ជាប់វិក្កយបត្រ (ស្រេចចិត្ត)</label>
+        <input type="file" accept="image/*" onchange="handleReceiptSelect(event)" class="block w-full text-xs text-zinc-300" />
+        <p id="topup-receipt-status" class="text-[11px] text-zinc-400 mt-1"></p>
+      </div>
+
+      <button type="button" onclick="openTelegramContact()" class="btn-shimmer w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center gap-2">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>ផ្ញើវិក្កយបត្រទៅ Admin តាម Telegram</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[75] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
+    <div class="animate-modal glass-card w-full max-w-sm rounded-3xl p-6 border border-amber-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+          <span>ចូលផ្ទាំង Admin</span>
+        </h3>
+        <button onclick="closeModal('admin-login-modal')" class="p-1.5 rounded-lg bg-zinc-800 text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-3">
+        <input id="admin-pass-input" type="password" required placeholder="បញ្ចូលពាក្យសម្ងាត់ Admin"
+          class="w-full bg-zinc-900 border border-zinc-700 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        <button type="submit" class="btn-shimmer w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-extrabold text-sm">
+          បញ្ជាក់ពាក្យសម្ងាត់
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAYER MODAL -->
+  <div id="player-modal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md items-center justify-center p-3 sm:p-4">
+    <div class="animate-modal glass-card w-full max-w-4xl rounded-3xl overflow-hidden border border-zinc-700/80 max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/90">
+        <span id="player-title" class="text-sm sm:text-base font-extrabold text-white truncate">កំពុងចាក់រឿង</span>
+        <button onclick="closePlayer()" aria-label="Close" class="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-5">
+        <div class="poster-glint relative rounded-2xl bg-zinc-900/80 border border-white/10 p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-2 min-w-0 w-full">
+              <div>
+                <img id="player-top-poster" src="" alt="Movie Poster" />
+              </div>
+              <p id="player-subtitle" class="text-xs text-zinc-400"></p>
+              <p id="player-movie-desc" class="text-xs text-zinc-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
+            <button id="btn-movie-like" type="button" onclick="toggleMovieLike()"
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2">
+              <i data-lucide="thumbs-up" class="w-4 h-4 text-sky-400"></i>
+              <span>Like</span>
+              <span id="movie-like-count" class="text-sky-300">0</span>
+            </button>
+
+            <button type="button" onclick="giveMovieHeart(event)"
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-xs font-bold flex items-center gap-2">
+              <span id="heart-icon-wrap" class="inline-flex">❤️</span>
+              <span>បេះដូង</span>
+              <span id="movie-heart-count" class="text-rose-300">0</span>
+            </button>
+
+            <button type="button" onclick="shareCurrentMovie()"
+              class="reaction-btn px-3.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 text-xs font-bold flex items-center gap-2">
+              <i data-lucide="share-2" class="w-4 h-4 text-violet-400"></i>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="player-video-box" class="w-full aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800"></div>
+        <div id="player-episodes-box" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] hidden px-4 py-3 rounded-2xl bg-zinc-900 border border-violet-500/40 text-white text-xs font-bold shadow-2xl"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
